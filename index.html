@@ -83,7 +83,7 @@
 
       <section class="view" id="view-progress">
         <div class="page-intro"><span class="eyebrow">LES CHIFFRES RACONTENT TON HISTOIRE</span><h1>Progression<span class="accent">.</span></h1><p class="muted">Observe les tendances, pas seulement un chiffre.</p></div>
-        <div class="section-heading"><div><span class="eyebrow">CORPS</span><h2>Mesures corporelles</h2></div><button class="primary-btn small" data-action="weight">＋ Mesurer</button></div>
+        <div class="section-heading progress-measure-heading"><div><span class="eyebrow">CORPS</span><h2>Mesures corporelles</h2></div><div class="progress-measure-actions"><button class="secondary-btn small" data-action="weight">＋ Poids</button><button class="primary-btn small" data-action="measure">＋ Mensurations</button></div></div>
         <div class="metric-grid" id="bodyMetrics"></div>
         <article class="panel chart-panel"><div class="chart-head"><span>Évolution du poids</span><select id="weightRange" aria-label="Période du graphique"><option value="30">30 jours</option><option value="90">90 jours</option><option value="180">6 mois</option><option value="365">1 an</option><option value="all">Tout</option></select></div><canvas id="progressWeightChart" height="180"></canvas><p class="empty-hint" id="progressChartEmpty">Ajoute plusieurs mesures pour voir ton évolution.</p></article>
         <div class="section-heading"><div><span class="eyebrow">MENSURATIONS</span><h2>Tour de corps</h2></div><button class="text-btn" data-action="measure">＋ Ajouter</button></div>
