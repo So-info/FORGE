@@ -132,6 +132,10 @@ function bind(){
  $('#quickAddBtn').onclick=()=>openModal('weight');$('#closeModal').onclick=closeModal;$('#cancelModal').onclick=closeModal;
  $('#modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal();});
  $('#entryForm').onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target).entries());if(currentEntry==='measure'){const date=o.date,note=o.note,keys=['chest','waist','hips','shoulders','armLeft','armRight','thigh','calf','bodyFat'];const entered=keys.filter(k=>o[k]!==''&&o[k]!==undefined);if(!entered.length){toast('Renseigne au moins une mensuration');return;}entered.forEach(k=>addEntry('measure',{date,kind:k,value:Number(o[k]),note}));closeModal();toast(entered.length+' mensuration(s) enregistrée(s) ✓');return;}for(const k in o){if(k!=='date'&&k!=='kind'&&k!=='foodPreset'&&k!=='name'&&k!=='details'&&k!=='note')o[k]=o[k]===''?0:Number(o[k]);}addEntry(currentEntry,o);closeModal();};
+ $('#openSetupBtn').onclick=openSetup;
+ $('#setupBackBtn').onclick=()=>setupStep(0);
+ $('#setupNextBtn').onclick=()=>{const step=Number([...$('.setup-step')].find(el=>!el.hidden)?.dataset.setupStep||0);if(step===0){setupStep(1);return;}if(step===1){setupStep(2);return;}finishSetup();};
+ $('#setupSkipBtn').onclick=()=>{state.setup.completed=true;persist();$('#setupWizard').hidden=true;applyModules();toast('Tu pourras personnaliser NFT depuis Profil');};
  $('#phaseToggle').onclick=()=>{state.phase=state.phase==='cut'?'build':'cut';persist();toast('Phase mise à jour');};
  $('#profileForm').onsubmit=e=>{e.preventDefault();state.profile=Object.fromEntries(new FormData(e.target).entries());persist();toast('Profil enregistré ✓');};
  $('#weightRange').onchange=drawProgress;
@@ -147,8 +151,51 @@ function bind(){
  $('#exportCsvBtn').onclick=()=>{const rows=[['date','poids_kg'],...state.weights.map(x=>[x.date,x.value])];download('forge-mesures.csv',rows.map(r=>r.join(';')).join('\n'),'text/csv;charset=utf-8');};
  $('#resetBtn').onclick=async()=>{if(confirm('Effacer toutes les données NFT de cet appareil ? Cette action est irréversible.')){await ForgeDB.clear();state=ForgeDB.defaults;await persist();toast('Données effacées');}};
 }
+function applyModules(){
+ const modules=state.setup&&state.setup.modules||{};
+ ['activities','training','nutrition','progress'].forEach(name=>{
+  const visible=modules[name]!==false;
+  const section=$('#view-'+name),nav=$('.nav-item[data-view="'+name+'"]');
+  if(section)section.hidden=!visible;
+  if(nav)nav.hidden=!visible;
+ });
+ if(!$('.view.active')||$('.view.active').hidden)showView('home');
+}
+function setupStep(step){
+ $('.setup-step').forEach(el=>el.hidden=Number(el.dataset.setupStep)!==step);
+ $('#setupStepLabel').textContent='ÉTAPE '+(step+1)+' SUR 3';
+ $('#setupProgressBar').style.width=((step+1)/3*100)+'%';
+ $('#setupBackBtn').hidden=step===0;
+ $('#setupNextBtn').textContent=step===2?'Terminer':'Continuer';
+ $('#setupSkipBtn').hidden=step===2;
+ if(step===2){
+  const names={activities:'Activités',training:'Entraînement',nutrition:'Alimentation',progress:'Progression'};
+  const selected=Object.keys(names).filter(k=>document.querySelector('[name="setupModule"][value="'+k+'"]').checked).map(k=>names[k]);
+  $('#setupSummary').innerHTML='<b>'+esc($('#setupName').value.trim()||'Ton espace personnel')+'</b><small>'+esc($('#setupGoal').value)+' · '+esc($('#setupLevel').value)+'</small><div>'+ (selected.length?selected.map(x=>'<span>'+esc(x)+'</span>').join(''):'<span>Accueil et Profil</span>')+'</div>';
+ }
+}
+function openSetup(){
+ $('#setupName').value=state.profile.name||'';
+ $('#setupGoal').value=state.profile.goal||'Perte de poids';
+ $('#setupLevel').value=state.setup.level||'Débutant';
+ $('[name="setupModule"]').forEach(el=>el.checked=state.setup.modules[el.value]!==false);
+ $('#setupWizard').hidden=false;setupStep(0);
+}
+function finishSetup(){
+ const selected={};$('[name="setupModule"]').forEach(el=>selected[el.value]=el.checked);
+ state.profile.name=$('#setupName').value.trim();
+ state.profile.goal=$('#setupGoal').value;
+ state.setup={completed:true,level:$('#setupLevel').value,modules:selected};
+ applyModules();$('#setupWizard').hidden=true;persist();toast('Ton espace NFT est personnalisé ✓');
+}
 async function init(){
- state=await ForgeDB.get();$('#todayLabel').textContent='TON ESPACE PERSONNEL';$('#dateChip').textContent=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'short'});bind();renderAll();
+ state=await ForgeDB.get();
+ state.setup=Object.assign({completed:false,level:'Débutant',modules:{activities:true,training:true,nutrition:true,progress:true}},state.setup||{});
+ state.setup.modules=Object.assign({activities:true,training:true,nutrition:true,progress:true},state.setup.modules||{});
+ $('#todayLabel').textContent=state.profile.name?('BIENVENUE '+state.profile.name.toLocaleUpperCase()):'TON ESPACE PERSONNEL';
+ $('#dateChip').textContent=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+ bind();renderAll();applyModules();
+ if(!state.setup.completed)openSetup();
  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./service-worker.js').catch(()=>{});
 }
 document.addEventListener('DOMContentLoaded',init);
