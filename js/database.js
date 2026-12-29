@@ -33,6 +33,12 @@
     return dbPromise;
   }
   async function get(){
+    // The fallback is written before IndexedDB on every save. Prefer it when
+    // present so a failed IndexedDB transaction cannot make an older record win.
+    try{
+      const cached=localStorage.getItem(FALLBACK);
+      if(cached) return normalize(JSON.parse(cached));
+    }catch(_){}
     const d=await open();
     if(d){
       try{
@@ -43,7 +49,7 @@
         if(saved) return normalize(saved);
       }catch(_){}
     }
-    try{return normalize(JSON.parse(localStorage.getItem(FALLBACK)||'{}'));}catch(_){return clone(defaults);}
+    return clone(defaults);
   }
   async function save(data){
     const safe=normalize(data), json=JSON.stringify(safe);
