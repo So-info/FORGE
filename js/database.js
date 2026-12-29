@@ -14,10 +14,23 @@
     }).catch(()=>null);
     return dbPromise;
   }
+  function normalize(raw){
+    const data=Object.assign(clone(defaults),raw||{});
+    data.profile=Object.assign(clone(defaults.profile),(raw&&raw.profile)||{});
+    for(const key of ['weights','measurements','workouts','activities','meals','water','sleep','photos','chat']){
+      if(!Array.isArray(data[key]))data[key]=[];
+    }
+    return data;
+  }
   async function get(){
     const db=await open();
-    if(!db){try{return Object.assign(clone(defaults),JSON.parse(localStorage.getItem('forge-fallback')||'{}'));}catch{return clone(defaults);}}
-    return new Promise(resolve=>{const tx=db.transaction(STORE,'readonly'),req=tx.objectStore(STORE).get(KEY);req.onsuccess=()=>resolve(Object.assign(clone(defaults),req.result||{}));req.onerror=()=>resolve(clone(defaults));});
+    if(!db){try{return normalize(JSON.parse(localStorage.getItem('forge-fallback')||'{}'));}catch{return clone(defaults);}}
+    return new Promise(resolve=>{
+      const tx=db.transaction(STORE,'readonly'),req=tx.objectStore(STORE).get(KEY);
+      req.onsuccess=()=>resolve(normalize(req.result));
+      req.onerror=()=>resolve(clone(defaults));
+      tx.onerror=()=>resolve(clone(defaults));
+    });
   }
   async function save(data){
     const db=await open();
