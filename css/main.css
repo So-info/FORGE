@@ -339,3 +339,62 @@ main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 @media(prefers-reduced-motion:reduce){
   .nav-item,.nav-item span{transition:none}
 }
+
+
+/* NFT animated navigation dock */
+.bottom-nav{isolation:isolate;overflow:visible}
+.bottom-nav::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-1px;
+  border-radius:inherit;
+  padding:1px;
+  background:linear-gradient(115deg,rgba(196,170,255,.55),rgba(92,65,143,.12) 34%,rgba(196,170,255,.4) 68%,rgba(92,65,143,.12));
+  background-size:220% 100%;
+  animation:nftDockBorder 7s linear infinite;
+  pointer-events:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+}
+.bottom-nav::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  top:-1px;
+  left:12%;
+  width:28%;
+  height:1px;
+  border-radius:100%;
+  background:#d9c8ff;
+  box-shadow:0 0 9px 2px rgba(196,170,255,.38);
+  animation:nftDockGlint 5.5s ease-in-out infinite;
+  pointer-events:none;
+}
+.nav-item{overflow:hidden;will-change:transform}
+.nav-item::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  background:radial-gradient(circle at 50% 110%,rgba(190,166,255,.2),transparent 65%);
+  opacity:0;
+  transform:scale(.7);
+  transition:opacity .28s ease,transform .28s ease;
+  pointer-events:none;
+}
+.nav-item.active::before{opacity:1;transform:scale(1)}
+.nav-item.active span{animation:nftIconArrive .38s cubic-bezier(.2,.8,.2,1) both}
+.nav-item:not(.active):active{transform:scale(.91)}
+.nav-item.active::after{animation:nftActivePulse 2.8s ease-in-out infinite}
+.nav-center.active span{animation:nftCenterGlow 2.8s ease-in-out infinite}
+@keyframes nftDockBorder{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+@keyframes nftDockGlint{0%,100%{left:10%;opacity:.25}50%{left:62%;opacity:.85}}
+@keyframes nftIconArrive{0%{transform:translateY(5px) scale(.78);opacity:.55}65%{transform:translateY(-2px) scale(1.13);opacity:1}100%{transform:translateY(-1px) scale(1.08);opacity:1}}
+@keyframes nftActivePulse{0%,100%{opacity:.55;box-shadow:0 0 5px rgba(196,170,255,.35)}50%{opacity:1;box-shadow:0 0 11px rgba(196,170,255,.8)}}
+@keyframes nftCenterGlow{0%,100%{filter:drop-shadow(0 0 2px rgba(190,166,255,.2))}50%{filter:drop-shadow(0 0 9px rgba(190,166,255,.72))}}
+@media(prefers-reduced-motion:reduce){
+ .bottom-nav::before,.bottom-nav::after,.nav-item.active span,.nav-item.active::after,.nav-center.active span{animation:none!important}
+ .nav-item,.nav-item span,.nav-item::before{transition:none!important}
+}
