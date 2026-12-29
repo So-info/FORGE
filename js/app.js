@@ -41,7 +41,22 @@ function renderHome(){
  const dates=state.weights.slice().sort((a,b)=>a.date.localeCompare(b.date)).filter(x=>new Date(x.date)>=new Date(Date.now()-30*864e5));drawChart('homeWeightChart',dates.map(x=>x.date),dates.map(x=>num(x.value)),'kg');$('#homeChartEmpty').hidden=dates.length>0;
  $('#todayLabel').textContent=`TON ESPACE${state.profile.name?' · '+state.profile.name.toUpperCase(): ' PERSONNEL'}`;$('#dateChip').textContent=new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
 }
-function drawChart(id,labels,data,suffix){const el=document.getElementById(id);if(!el||!window.Chart)return;const existing=Chart.getChart(el);if(existing)existing.destroy();if(!data.length)return;new Chart(el,{type:'line',data:{labels:labels.map(x=>new Date(x+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'})),datasets:[{data,borderColor:'#a78bfa',backgroundColor:'rgba(167,139,250,.09)',fill:true,tension:.35,pointRadius:3,pointBackgroundColor:'#a78bfa',borderWidth:2}]},options:{responsive:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw} ${suffix}`}}},scales:{x:{grid:{display:false},ticks:{color:'#778179',font:{size:9},maxTicksLimit:5}},y:{grid:{color:'#273029'},ticks:{color:'#778179',font:{size:9}}}}}});}
+function drawChart(id,labels,data,suffix){
+ const el=document.getElementById(id);if(!el)return;
+ if(window.Chart){const existing=Chart.getChart(el);if(existing)existing.destroy();if(!data.length)return;new Chart(el,{type:'line',data:{labels:labels.map(x=>new Date(x+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'})),datasets:[{data,borderColor:'#a78bfa',backgroundColor:'rgba(167,139,250,.09)',fill:true,tension:.35,pointRadius:3,pointBackgroundColor:'#a78bfa',borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw} ${suffix}`}}},scales:{x:{grid:{display:false},ticks:{color:'#a69bb8',font:{size:9},maxTicksLimit:5}},y:{grid:{color:'#352b49'},ticks:{color:'#a69bb8',font:{size:9}}}}}});return;}
+ const ctx=el.getContext('2d');if(!ctx)return;
+ const rect=el.getBoundingClientRect(),width=Math.max(280,rect.width||300),height=Math.max(140,Number(el.getAttribute('height'))||160),ratio=window.devicePixelRatio||1;
+ el.width=Math.round(width*ratio);el.height=Math.round(height*ratio);ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
+ if(!data.length)return;
+ const pad={l:34,r:12,t:12,b:26},min=Math.min(...data),max=Math.max(...data),span=Math.max(1,max-min),lo=min-span*.12,hi=max+span*.12;
+ ctx.strokeStyle='#352b49';ctx.fillStyle='#a69bb8';ctx.lineWidth=1;ctx.font='10px sans-serif';
+ for(let i=0;i<4;i++){const y=pad.t+(height-pad.t-pad.b)*i/3;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(width-pad.r,y);ctx.stroke();ctx.fillText((hi-(hi-lo)*i/3).toFixed(1),2,y+3);}
+ const px=i=>pad.l+(width-pad.l-pad.r)*(data.length===1?.5:i/(data.length-1)),py=v=>pad.t+(height-pad.t-pad.b)*(1-(v-lo)/(hi-lo));
+ ctx.beginPath();data.forEach((v,i)=>{if(i===0)ctx.moveTo(px(i),py(v));else ctx.lineTo(px(i),py(v));});ctx.strokeStyle='#a78bfa';ctx.lineWidth=2.5;ctx.stroke();
+ data.forEach((v,i)=>{ctx.beginPath();ctx.arc(px(i),py(v),3,0,Math.PI*2);ctx.fillStyle='#c4b5fd';ctx.fill();});
+ const first=new Date(labels[0]+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'}),last=new Date(labels[labels.length-1]+'T12:00:00').toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+ ctx.fillStyle='#a69bb8';ctx.fillText(first,pad.l,height-7);if(labels.length>1)ctx.fillText(last,width-pad.r-34,height-7);
+}
 function renderActivities(){
  const list=[...state.activities].sort((a,b)=>b.date.localeCompare(a.date));$('#activityList').innerHTML=list.length?list.map(a=>`<div class="list-item"><div class="list-icon">${a.kind==='Vélo'?'↗':'⌁'}</div><div class="list-main"><b>${esc(a.kind)}</b><small>${fmtDate(a.date)} · ${num(a.duration)} min · ${num(a.steps).toLocaleString('fr-FR')} pas</small></div><div class="list-value">${num(a.distance).toFixed(2)}<small>km</small></div></div>`).join(''):'<div class="empty-card">Aucune activité enregistrée. Ajoute une marche ou un vélo pour commencer.</div>';
  $('#totalDistance').textContent=list.reduce((s,a)=>s+num(a.distance),0).toFixed(1);$('#totalActivityTime').textContent=list.reduce((s,a)=>s+num(a.duration),0);
