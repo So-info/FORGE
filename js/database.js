@@ -1,7 +1,7 @@
 /* FORGE local data layer — IndexedDB with safe fallback */
 (function(){
   const DB_NAME='forge-local-db', STORE='state', KEY='main';
-  const defaults={profile:{name:'',age:'',height:'',startWeight:'',currentWeight:'',goalWeight:'',sex:'',activityLevel:'1.375',goal:'Perte de poids puis prise de muscle'},phase:'cut',weights:[],measurements:[],workouts:[],activities:[],meals:[],water:[],sleep:[],photos:[],chat:[]};
+  const defaults={profile:{name:'',age:'',height:'',startWeight:'',currentWeight:'',goalWeight:'',sex:'',activityLevel:'1.375',goal:'Perte de poids puis prise de muscle'},setup:{completed:false,level:'Débutant',modules:{activities:true,training:true,nutrition:true,progress:true}},phase:'cut',weights:[],measurements:[],workouts:[],activities:[],meals:[],water:[],sleep:[],photos:[],chat:[]};
   let dbPromise;
   function clone(v){return JSON.parse(JSON.stringify(v));}
   function open(){
@@ -16,7 +16,7 @@
   }
   function normalize(raw){
     const data=Object.assign(clone(defaults),raw||{});
-    data.profile=Object.assign(clone(defaults.profile),(raw&&raw.profile)||{});
+    data.profile=Object.assign(clone(defaults.profile),(raw&&raw.profile)||{});\n    data.setup=Object.assign(clone(defaults.setup),(raw&&raw.setup)||{});\n    data.setup.modules=Object.assign(clone(defaults.setup.modules),((raw&&raw.setup)||{}).modules||{});
     for(const key of ['weights','measurements','workouts','activities','meals','water','sleep','photos','chat']){
       if(!Array.isArray(data[key]))data[key]=[];
     }
