@@ -61,7 +61,7 @@ function drawProgress(){const range=$('#weightRange')?.value||'30';let arr=state
 function renderPhotos(){$('#photoGrid').innerHTML=state.photos.length?state.photos.slice().reverse().map(p=>`<div class="photo-card"><img src="${p.data}" alt="Photo de progression du ${fmtDate(p.date)}"><small>${fmtDate(p.date)}</small></div>`).join(''):'<div class="photo-empty">Ajoute une photo pour commencer ta timeline.</div>';}
 function nutritionTargets(){
  const p=state.profile||{},w=latestWeight(),weight=num(w?.value)||num(p.currentWeight)||num(p.startWeight),age=num(p.age),height=num(p.height),sex=p.sex,activity=num(p.activityLevel)||1.2;
- if(!weight||!age||!height||!sex)return null;
+ if(!weight||!age||age<18||!height||!sex)return null;
  const bmr=10*weight+6.25*height-5*age+(sex==='male'?5:-161),maintenance=bmr*activity;
  const goal=String(p.goal||'').toLowerCase();
  const adjustment=goal.includes('perte de poids')?-300:goal.includes('développement musculaire')?200:0;
