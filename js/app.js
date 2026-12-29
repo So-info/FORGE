@@ -10,7 +10,17 @@ const todayData=arr=>arr.filter(x=>x.date===today());
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300);}
 async function persist(){await ForgeDB.save(state);renderAll();}
-function showView(name){$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));const navItems=$('.nav-item').filter(b=>!b.hidden);navItems.forEach(b=>{const active=b.dataset.view===name;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});const nav=$('.bottom-nav');const navIndex=navItems.findIndex(b=>b.dataset.view===name);if(nav&&navIndex>=0)nav.style.setProperty('--nav-index',navIndex);if(name==='coach')renderCoach();if(name==='progress')drawProgress();window.scrollTo({top:0,behavior:'smooth'});}
+function showView(name){
+ $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
+ const navItems=$$('.nav-item').filter(b=>!b.hidden);
+ navItems.forEach(b=>{const active=b.dataset.view===name;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+ const nav=$('.bottom-nav');
+ const navIndex=navItems.findIndex(b=>b.dataset.view===name);
+ if(nav&&navIndex>=0)nav.style.setProperty('--nav-index',navIndex);
+ if(name==='coach')renderCoach();
+ if(name==='progress')drawProgress();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
 function openModal(type){
  currentEntry=type;$('#modalTitle').textContent=labels[type]||'Ajouter';const f=$('#modalFields');const date=`<label>Date<input name="date" type="date" value="${today()}" required></label>`;
  const fields={
