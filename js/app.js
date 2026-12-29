@@ -9,6 +9,7 @@ function save(){const copy=JSON.parse(JSON.stringify(state));queue=queue.catch((
 function row(title,sub,value){return '<div class="list-row"><div><strong>'+esc(title)+'</strong><small>'+esc(sub)+'</small></div><div class="list-value">'+value+'</div></div>';}
 function empty(title,body){return '<div class="empty-state"><b>'+title+'</b>'+body+'</div>';}
 function head(k,title,sub){return '<div class="eyebrow">'+k+'</div><h1 class="page-title">'+title+'</h1><p class="page-subtitle">'+sub+'</p>';}
+function setView(next){if(!['home','activities','training','nutrition','progress','profile'].includes(next))return;if(next!=='home'&&state?.setup?.modules?.[next]===false)return;view=next;render();$('#appContent').focus({preventScroll:true});}
 function nav(){const items=$$('.nav-item').filter(b=>!b.hidden);$('.bottom-nav').style.setProperty('--nav-count',items.length);items.forEach(b=>{const on=b.dataset.view===view;b.classList.toggle('active',on);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});$('.bottom-nav').style.setProperty('--nav-index',Math.max(0,items.findIndex(b=>b.dataset.view===view)));}
 function render(){nav();const p=state.profile,host=$('#appContent');if(view==='home'){
 const w=[...state.weights].sort((a,b)=>b.date.localeCompare(a.date))[0],week=new Date();week.setDate(week.getDate()-6);const sessions=state.workouts.filter(x=>new Date(x.date+'T12:00:00')>=week).length,steps=state.activities.filter(x=>x.date===today()).reduce((a,x)=>a+num(x.steps),0);
