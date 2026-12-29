@@ -59,8 +59,22 @@ function renderProgress(){
 }
 function drawProgress(){const range=$('#weightRange')?.value||'30';let arr=state.weights.slice().sort((a,b)=>a.date.localeCompare(b.date));if(range!=='all')arr=arr.filter(x=>new Date(x.date)>=new Date(Date.now()-Number(range)*864e5));drawChart('progressWeightChart',arr.map(x=>x.date),arr.map(x=>num(x.value)),'kg');$('#progressChartEmpty').hidden=arr.length>0;}
 function renderPhotos(){$('#photoGrid').innerHTML=state.photos.length?state.photos.slice().reverse().map(p=>`<div class="photo-card"><img src="${p.data}" alt="Photo de progression du ${fmtDate(p.date)}"><small>${fmtDate(p.date)}</small></div>`).join(''):'<div class="photo-empty">Ajoute une photo pour commencer ta timeline.</div>';}
+function nutritionTargets(){
+ const p=state.profile||{},w=latestWeight(),weight=num(w?.value)||num(p.currentWeight)||num(p.startWeight),age=num(p.age),height=num(p.height),sex=p.sex,activity=num(p.activityLevel)||1.2;
+ if(!weight||!age||!height||!sex)return null;
+ const bmr=10*weight+6.25*height-5*age+(sex==='male'?5:-161),maintenance=bmr*activity;
+ const goal=String(p.goal||'').toLowerCase();
+ const adjustment=goal.includes('perte de poids')?-300:goal.includes('développement musculaire')?200:0;
+ const calories=Math.max(1200,Math.round((maintenance+adjustment)/50)*50);
+ const protein=Math.round(weight*(goal.includes('perte de poids')?1.8:goal.includes('développement musculaire')?1.9:1.6));
+ const fat=Math.round(weight*.8),carbs=Math.max(0,Math.round((calories-protein*4-fat*9)/4));
+ return {weight,calories,protein,fat,carbs,maintenance:Math.round(maintenance),goal};
+}
 function renderNutrition(){
  const meals=todayData(state.meals),sum=k=>meals.reduce((s,x)=>s+num(x[k]),0);$('#caloriesToday').textContent=Math.round(sum('calories')).toLocaleString('fr-FR');$('#proteinToday').textContent=Math.round(sum('protein'))+'g';
+ const target=nutritionTargets(),panel=$('#nutritionTargets');
+ if(panel){if(target){const pct=(v,t)=>Math.min(100,t?Math.round(v/t*100):0);panel.innerHTML=`<div class="nutrition-target-head"><div><span class="eyebrow">CIBLE CALORIQUE ESTIMÉE</span><div class="metric-value"><strong>${target.calories.toLocaleString('fr-FR')}</strong><small>kcal / jour</small></div></div><span class="nutrition-target-tag">Profil calculé</span></div><p class="tiny muted">Dépense de maintien estimée : ${target.maintenance.toLocaleString('fr-FR')} kcal. Cible ajustée selon ton objectif.</p><div class="target-macro-grid"><div><span>PROTÉINES</span><b>${target.protein} g</b><i><em style="width:${pct(sum('protein'),target.protein)}%"></em></i><small>${Math.round(sum('protein'))} / ${target.protein} g</small></div><div><span>GLUCIDES</span><b>${target.carbs} g</b><i><em style="width:${pct(sum('carbs'),target.carbs)}%"></em></i><small>${Math.round(sum('carbs'))} / ${target.carbs} g</small></div><div><span>LIPIDES</span><b>${target.fat} g</b><i><em style="width:${pct(sum('fat'),target.fat)}%"></em></i><small>${Math.round(sum('fat'))} / ${target.fat} g</small></div></div><p class="tiny muted">Estimation indicative (formule de Mifflin-St Jeor), à ajuster selon l'évolution réelle. Ce calcul ne remplace pas un avis médical ou diététique.</p>`;}else{panel.innerHTML='<p class="muted tiny">Pour calculer tes besoins, renseigne ton âge, ta taille, ton poids actuel, ton sexe et ton niveau d’activité dans ton profil.</p><button class="secondary-btn" type="button" data-go="profile">Compléter mon profil</button>';panel.querySelector('[data-go="profile"]').onclick=()=>showView('profile');}}
+
  $('#macroGrid').innerHTML=[['PROTÉINES',sum('protein'),'g'],['GLUCIDES',sum('carbs'),'g'],['LIPIDES',sum('fat'),'g']].map(x=>`<div class="macro-card"><span>${x[0]}</span><b>${Math.round(x[1])} ${x[2]}</b></div>`).join('');
  $('#mealList').innerHTML=meals.length?meals.map(x=>`<div class="list-item"><div class="list-icon">◒</div><div class="list-main"><b>${esc(x.name)}</b><small>${esc(x.kind)}${x.quantity?` · ${num(x.quantity)} g`:''} · ${num(x.protein)} g protéines · ${num(x.carbs)} g glucides</small></div><div class="list-value">${num(x.calories)}<small>kcal</small></div></div>`).join(''):"<div class=\"empty-card\">Aucun repas saisi aujourd'hui.</div>";
  const water=todayData(state.water).reduce((s,x)=>s+num(x.amount),0);$('#waterToday').textContent=water.toLocaleString('fr-FR');$('#waterProgress').style.width=Math.min(100,water/2000*100)+'%';const sl=state.sleep.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];$('#sleepLast').textContent=sl?num(sl.hours).toFixed(1):'—';
