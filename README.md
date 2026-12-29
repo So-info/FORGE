@@ -1,31 +1,34 @@
 # NounoursFitTrack — NFT
 
-Application web progressive de suivi personnel, pensée pour Safari iPhone et GitHub Pages.
+Application web progressive de suivi fitness et bien-être, conçue pour Safari iPhone et l’installation sur l’écran d’accueil.
 
-## Modules
-- Accueil et indicateurs de suivi
-- Activités : marche, course, vélo, durée, distance et pas (saisie manuelle)
-- Entraînement : journal des séances et notes d'exercices
-- Nutrition : repas, calories et macronutriments
-- Hydratation et sommeil
-- Progression : poids et mensurations
-- Profil et personnalisation des modules
-- Export et import JSON
+## Fonctionnalités
 
-## Développement local
-Depuis la racine du dépôt :
-`python -m http.server 8000`
-Puis ouvrir `http://localhost:8000`.
+- **Accueil** : indicateurs du jour, raccourcis et bilans hebdomadaire et mensuel.
+- **Activités** : marche, course, vélo ou activité libre, avec durée, distance et pas saisis manuellement.
+- **Entraînement** : journal des séances, programmes prédéfinis, exercices détaillés (séries, répétitions, charge) et records de charge par exercice.
+- **Nutrition** : aliments prédéfinis, quantités, calories et macronutriments calculés.
+- **Hydratation et sommeil** : suivi daté.
+- **Progression** : historique du poids, mensurations et photos compressées.
+- **Profil** : objectifs et estimation calorique indicative à partir des données du profil.
+- **Données** : modification et suppression des entrées, import/export JSON.
 
-## Déploiement
-GitHub Pages doit servir la racine du dépôt en HTTPS. La PWA utilise `service-worker.js`.
+## Installation et utilisation
 
-## Données et compatibilité
-Les données sont conservées sur l'appareil dans IndexedDB, base `forge-local-db`, magasin `state`, clé `main`. Le format historique est normalisé sans supprimer les champs connus. Une copie de secours est conservée dans localStorage sous `forge-fallback`.
+Ouvrir la version publiée en HTTPS avec Safari sur iPhone, puis utiliser **Partager → Sur l’écran d’accueil** pour l’installer comme PWA. Sur ordinateur, le dépôt peut être lancé localement avec `python -m http.server 8000`.
 
-Les données ne sont pas synchronisées entre appareils. Utiliser régulièrement Exporter mes données et conserver le fichier JSON hors de l'appareil.
+## Stockage et confidentialité
 
-## Limites
-- Le suivi GPS automatique n'est pas encore implémenté ; les activités sont saisies manuellement.
-- L'application ne lit pas directement Apple Health.
-- Les données sont locales et ne constituent pas un dossier médical.
+Les données sont enregistrées localement sur l’appareil (localStorage et IndexedDB). Elles ne sont pas synchronisées entre appareils et ne sont pas envoyées à un serveur applicatif. Exporter régulièrement une sauvegarde JSON et la conserver séparément. La suppression des données du navigateur ou de l’application peut entraîner leur perte.
+
+## Limites connues
+
+- Pas de synchronisation cloud ni de compte utilisateur.
+- Pas de lecture Apple Health et pas de GPS automatique.
+- Les activités et pas sont saisis manuellement.
+- Les records affichés correspondent à la charge maximale saisie, pas à un 1RM estimé.
+- L’estimation calorique est indicative et ne constitue pas un avis médical.
+
+## Vérifications avant publication
+
+Les contrôles automatisés vérifient la syntaxe JavaScript et la validité du manifeste. Un test réel sur Safari iPhone (navigation, formulaires, photos, import/export, stockage après fermeture et mode hors ligne) reste nécessaire avant validation finale.
