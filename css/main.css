@@ -209,3 +209,9 @@ main{
 .setup-launch-panel p{margin:0;max-width:230px}
 .setup-launch-panel button{flex:none}
 @media(max-width:390px){.setup-wizard-card{padding:19px 15px;border-radius:22px}.setup-launch-panel{align-items:flex-start;flex-direction:column}.setup-launch-panel button{width:100%}}
+
+
+/* Prevent accidental double-tap zoom while preserving pinch-to-zoom */
+html,body,button,a,[role="button"],.nav-item,.quick-card,.panel,.card{
+  touch-action:manipulation;
+}
