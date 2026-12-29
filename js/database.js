@@ -16,7 +16,8 @@
   }
   function normalize(raw){
     const data=Object.assign(clone(defaults),raw||{});
-    data.profile=Object.assign(clone(defaults.profile),(raw&&raw.profile)||{});\n    data.setup=Object.assign(clone(defaults.setup),(raw&&raw.setup)||{});\n    data.setup.modules=Object.assign(clone(defaults.setup.modules),((raw&&raw.setup)||{}).modules||{});
+    data.profile=Object.assign(clone(defaults.profile),(raw&&raw.profile)||{});
+    data.setup=Object.assign(clone(defaults.setup),(raw&&raw.setup)||{});\n    data.setup.modules=Object.assign(clone(defaults.setup.modules),((raw&&raw.setup)||{}).modules||{});
     for(const key of ['weights','measurements','workouts','activities','meals','water','sleep','photos','chat']){
       if(!Array.isArray(data[key]))data[key]=[];
     }
