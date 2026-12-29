@@ -438,3 +438,147 @@ main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
   .setup-module-list label{gap:11px}
   .setup-module-list input[type="checkbox"]{flex-basis:22px}
 }
+
+
+/* NFT signature navigation — animated moving glass capsule */
+.bottom-nav{
+  --nav-index:0;
+  position:fixed;
+  isolation:isolate;
+  overflow:hidden;
+  width:calc(100% - 24px);
+  max-width:620px;
+  height:78px;
+  min-height:78px;
+  left:50%;
+  right:auto;
+  bottom:calc(9px + env(safe-area-inset-bottom));
+  transform:translateX(-50%);
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  align-items:center;
+  gap:3px;
+  padding:7px;
+  border:1px solid rgba(198,174,255,.25);
+  border-radius:25px;
+  background:linear-gradient(160deg,rgba(35,25,55,.98),rgba(15,10,26,.99));
+  box-shadow:0 16px 42px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.08),0 0 26px rgba(142,105,232,.09);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);
+  backdrop-filter:blur(22px) saturate(150%);
+}
+.bottom-nav::before{
+  content:"";
+  position:absolute;
+  z-index:0;
+  top:0;
+  left:0;
+  width:36%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#d9c8ff,transparent);
+  filter:drop-shadow(0 0 5px #b99bff);
+  animation:nftNavShimmer 5s ease-in-out infinite;
+  pointer-events:none;
+}
+.nav-indicator{
+  position:absolute;
+  z-index:0;
+  top:7px;
+  bottom:7px;
+  left:7px;
+  width:calc((100% - 14px - 15px)/6);
+  border-radius:19px;
+  background:linear-gradient(145deg,rgba(167,139,250,.28),rgba(120,83,194,.13));
+  border:1px solid rgba(201,179,255,.22);
+  box-shadow:0 5px 18px rgba(120,83,194,.18),inset 0 1px 0 rgba(255,255,255,.1);
+  transform:translateX(calc(var(--nav-index)* (100% + 3px)));
+  transition:transform .48s cubic-bezier(.2,.85,.25,1),background .25s ease;
+  pointer-events:none;
+}
+.nav-item{
+  position:relative;
+  z-index:1;
+  min-width:0;
+  width:100%;
+  height:62px;
+  min-height:62px;
+  padding:5px 1px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  border:0;
+  border-radius:17px;
+  color:#8f849f;
+  background:transparent;
+  transition:color .25s ease,transform .25s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.nav-item::before,.nav-item::after{display:none!important}
+.nav-item .nav-icon{
+  width:27px;
+  height:27px;
+  display:grid;
+  place-items:center;
+  color:inherit;
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .3s ease;
+}
+.nav-item .nav-icon svg{
+  width:23px;
+  height:23px;
+  fill:none;
+  stroke:currentColor;
+  stroke-width:1.75;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.nav-item small{
+  display:block;
+  color:inherit;
+  font-size:9px;
+  line-height:1;
+  letter-spacing:-.1px;
+  font-weight:650;
+  white-space:nowrap;
+}
+.nav-item.active{color:#f0e9ff;background:transparent;box-shadow:none}
+.nav-item.active .nav-icon{
+  color:#d5c1ff;
+  transform:translateY(-2px) scale(1.13);
+  filter:drop-shadow(0 0 7px rgba(190,166,255,.55));
+}
+.nav-item.active small{color:#e8dcff}
+.nav-item:active{transform:scale(.91)}
+.nav-center{transform:none}
+.nav-center .nav-icon{
+  width:31px;
+  height:31px;
+  border-radius:11px;
+  color:#1b1230;
+  background:linear-gradient(145deg,#d0baff,#9068e7);
+  box-shadow:0 5px 15px rgba(167,139,250,.27),inset 0 1px 0 rgba(255,255,255,.4);
+}
+.nav-center .nav-icon svg{width:21px;height:21px;stroke-width:2}
+.nav-center.active .nav-icon{
+  color:#170f27;
+  background:linear-gradient(145deg,#e0d0ff,#a27bed);
+  box-shadow:0 0 0 4px rgba(167,139,250,.1),0 5px 18px rgba(167,139,250,.42);
+}
+.nav-center small{color:#b9a6d9}
+.nav-center.active small{color:#f0e9ff}
+@keyframes nftNavShimmer{0%{transform:translateX(-110%);opacity:0}18%{opacity:.9}55%{opacity:.45}100%{transform:translateX(300%);opacity:0}}
+@media(max-width:390px){
+ .bottom-nav{width:calc(100% - 18px);height:74px;min-height:74px;padding:6px;gap:2px;border-radius:22px}
+ .nav-indicator{top:6px;bottom:6px;left:6px;width:calc((100% - 12px - 10px)/6);transform:translateX(calc(var(--nav-index)*(100% + 2px)));border-radius:17px}
+ .nav-item{height:60px;min-height:60px;gap:4px}
+ .nav-item .nav-icon{width:25px;height:25px}
+ .nav-item .nav-icon svg{width:22px;height:22px}
+ .nav-center .nav-icon{width:29px;height:29px}
+ .nav-item small{font-size:8px;letter-spacing:-.25px}
+}
+main,.app-shell{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.toast{bottom:calc(100px + env(safe-area-inset-bottom))}
+@media(prefers-reduced-motion:reduce){
+ .bottom-nav::before{animation:none}
+ .nav-indicator,.nav-item,.nav-item .nav-icon{transition:none!important}
+}
