@@ -4,7 +4,7 @@ const today=()=>new Date().toISOString().slice(0,10),num=v=>Number(v||0),fmt=v=>
 const dateText=d=>d?new Date(d+'T12:00:00').toLocaleDateString('fr-FR',{day:'2-digit',month:'short',year:'numeric'}):'';
 let state,view='home',modalType=null,step=0,toastTimer,queue=Promise.resolve();
 function notify(s,bad=false){const t=$('#toast');t.textContent=s;t.classList.toggle('error',bad);t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2500);}
-function save(){const copy=JSON.parse(JSON.stringify(state));queue=queue.then(()=>ForgeDB.save(copy));return queue;}
+function save(){const copy=JSON.parse(JSON.stringify(state));queue=queue.catch(()=>{}).then(()=>ForgeDB.save(copy));return queue;}
 function row(title,sub,value){return '<div class="list-row"><div><strong>'+esc(title)+'</strong><small>'+esc(sub)+'</small></div><div class="list-value">'+value+'</div></div>';}
 function empty(title,body){return '<div class="empty-state"><b>'+title+'</b>'+body+'</div>';}
 function head(k,title,sub){return '<div class="eyebrow">'+k+'</div><h1 class="page-title">'+title+'</h1><p class="page-subtitle">'+sub+'</p>';}
