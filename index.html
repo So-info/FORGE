@@ -120,6 +120,7 @@
 
       <section class="view" id="view-profile">
         <div class="page-intro"><span class="eyebrow">TON ESPACE PERSONNEL</span><h1>Profil<span class="accent">.</span></h1><p class="muted">Tes informations, tes objectifs, tes données.</p></div>
+        <article class="panel setup-launch-panel"><div><span class="eyebrow">PERSONNALISATION</span><h2>Configure ton NFT</h2><p class="muted tiny">Choisis les rubriques et les objectifs qui correspondent à ta pratique.</p></div><button type="button" class="secondary-btn" id="openSetupBtn">Personnaliser mon application</button></article>
         <form id="profileForm" class="panel form-panel">
           <span class="eyebrow">INFORMATIONS PERSONNELLES</span>
           <label>Prénom / pseudo<input name="name" placeholder="Ton prénom"></label>
@@ -137,6 +138,39 @@
       </section>
     </main>
 
+    <section class="setup-wizard" id="setupWizard" hidden aria-modal="true" role="dialog" aria-labelledby="setupTitle">
+      <div class="setup-wizard-card">
+        <div class="setup-brand"><span class="brand-mark">NFT</span><span>NounoursFitTrack</span></div>
+        <div class="setup-progress"><span id="setupProgressBar"></span></div>
+        <div class="setup-step-label" id="setupStepLabel">ÉTAPE 1 SUR 3</div>
+        <div class="setup-step" data-setup-step="0">
+          <h1 id="setupTitle">Bienvenue dans ton espace.</h1>
+          <p>On va adapter NFT à tes objectifs. Tu pourras modifier tes choix plus tard.</p>
+          <label>Comment souhaites-tu être appelé(e) ?<input id="setupName" type="text" maxlength="40" autocomplete="given-name" placeholder="Ton prénom ou pseudo"></label>
+          <label>Quel est ton objectif principal ?<select id="setupGoal"><option value="Perte de poids">Perdre du poids</option><option value="Développement musculaire">Développer ma musculature</option><option value="Remise en forme">Me remettre en forme</option><option value="Maintien">Maintenir ma forme</option><option value="Bien-être et santé">Bouger et me sentir mieux</option><option value="Performance sportive">Améliorer mes performances</option></select></label>
+          <label>Ton niveau actuel<select id="setupLevel"><option value="Débutant">Je débute</option><option value="Intermédiaire">J'ai déjà une routine</option><option value="Avancé">Je suis régulier(ère)</option></select></label>
+        </div>
+        <div class="setup-step" data-setup-step="1" hidden>
+          <h1>Que souhaites-tu suivre ?</h1>
+          <p>Active uniquement les rubriques utiles. Tu pourras les réactiver à tout moment.</p>
+          <div class="setup-module-list">
+            <label><input type="checkbox" name="setupModule" value="activities" checked><span><b>Activités</b><small>Marche, vélo, course et GPS</small></span></label>
+            <label><input type="checkbox" name="setupModule" value="training" checked><span><b>Entraînement</b><small>Séances, exercices et progression sportive</small></span></label>
+            <label><input type="checkbox" name="setupModule" value="nutrition" checked><span><b>Alimentation</b><small>Repas, calories, macros et hydratation</small></span></label>
+            <label><input type="checkbox" name="setupModule" value="progress" checked><span><b>Progression corporelle</b><small>Poids, mensurations et photos</small></span></label>
+          </div>
+          <p class="setup-hint">Accueil et Profil restent accessibles pour retrouver tes indicateurs et modifier tes réglages.</p>
+        </div>
+        <div class="setup-step" data-setup-step="2" hidden>
+          <h1>Ton espace est prêt.</h1>
+          <p>Voici les rubriques que tu as choisies. Tes données seront enregistrées sur cet iPhone, séparément de celles des autres utilisateurs.</p>
+          <div class="setup-summary" id="setupSummary"></div>
+          <p class="setup-hint">Tu pourras modifier ton prénom, ton objectif et les rubriques depuis Profil.</p>
+        </div>
+        <div class="setup-actions"><button type="button" class="secondary-btn" id="setupBackBtn" hidden>Retour</button><button type="button" class="primary-btn" id="setupNextBtn">Continuer</button></div>
+        <button type="button" class="setup-skip" id="setupSkipBtn">Configurer plus tard</button>
+      </div>
+    </section>
     <nav class="bottom-nav" aria-label="Navigation principale">
       <button class="nav-item active" data-view="home"><span>⌂</span><small>Accueil</small></button>
       <button class="nav-item" data-view="activities"><span>⌁</span><small>Activités</small></button>
