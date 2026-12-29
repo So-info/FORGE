@@ -11,8 +11,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2300);}
 async function persist(){await ForgeDB.save(state);renderAll();}
 function showView(name){
- $$$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
- const navItems=$$$('.nav-item').filter(b=>!b.hidden);
+ $$('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
+ const navItems=$$('.nav-item').filter(b=>!b.hidden);
  navItems.forEach(b=>{const active=b.dataset.view===name;b.classList.toggle('active',active);if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
  const nav=$('.bottom-nav');
  const navIndex=navItems.findIndex(b=>b.dataset.view===name);
@@ -136,9 +136,9 @@ function stopGps(){if(gps.watch!==null)navigator.geolocation.clearWatch(gps.watc
 function download(name,content,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([content],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function exportData(){download('forge-sauvegarde-'+today()+'.json',JSON.stringify(state,null,2),'application/json');toast('Sauvegarde exportée');}
 function bind(){
- $$$('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
- $$$('[data-action]').forEach(b=>b.addEventListener('click',()=>openModal(b.dataset.action)));
- $$$('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
+ $$('[data-view]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+ $$('[data-action]').forEach(b=>b.addEventListener('click',()=>openModal(b.dataset.action)));
+ $$('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
  $('#quickAddBtn').onclick=()=>openModal('weight');$('#closeModal').onclick=closeModal;$('#cancelModal').onclick=closeModal;
  $('#modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal();});
  $('#entryForm').onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target).entries());if(currentEntry==='measure'){const date=o.date,note=o.note,keys=['chest','waist','hips','shoulders','armLeft','armRight','thigh','calf','bodyFat'];const entered=keys.filter(k=>o[k]!==''&&o[k]!==undefined);if(!entered.length){toast('Renseigne au moins une mensuration');return;}entered.forEach(k=>addEntry('measure',{date,kind:k,value:Number(o[k]),note}));closeModal();toast(entered.length+' mensuration(s) enregistrée(s) ✓');return;}for(const k in o){if(k!=='date'&&k!=='kind'&&k!=='foodPreset'&&k!=='name'&&k!=='details'&&k!=='note')o[k]=o[k]===''?0:Number(o[k]);}addEntry(currentEntry,o);closeModal();};
@@ -163,7 +163,7 @@ function bind(){
  $('#startGpsBtn').onclick=startGps;$('#pauseGpsBtn').onclick=()=>{gps.paused=!gps.paused;$('#pauseGpsBtn').textContent=gps.paused?'Reprendre':'Pause';$('#gpsStatus').textContent=gps.paused?'En pause':'GPS actif';};$('#finishGpsBtn').onclick=stopGps;
  $('#refreshCoach').onclick=renderCoach;
  $('#chatForm').onsubmit=e=>{e.preventDefault();const q=$('#chatInput').value.trim();if(!q)return;addChat('user',q);$('#chatInput').value='';setTimeout(()=>addChat('assistant',coachReply(q)),150);};
- $$$('[data-question]').forEach(b=>b.onclick=()=>{$('#chatInput').value=b.dataset.question;$('#chatForm').requestSubmit();});
+ $$('[data-question]').forEach(b=>b.onclick=()=>{$('#chatInput').value=b.dataset.question;$('#chatForm').requestSubmit();});
  $('#exportBtn').onclick=exportData;
  $('#importBtn').onclick=()=>$('#importInput').click();
  $('#importInput').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=async()=>{try{const d=JSON.parse(r.result);if(!d.profile||!Array.isArray(d.weights))throw Error();state=Object.assign(ForgeDB.defaults,d);await persist();toast('Données importées ✓');}catch{toast('Fichier de sauvegarde invalide');}};r.readAsText(f);e.target.value='';};
@@ -183,7 +183,7 @@ function applyModules(){
 function setupStep(step){
  step=Math.max(0,Math.min(2,Number(step)||0));
  setupCurrentStep=step;
- $$$('.setup-step').forEach(el=>el.hidden=Number(el.dataset.setupStep)!==step);
+ $$('.setup-step').forEach(el=>el.hidden=Number(el.dataset.setupStep)!==step);
  $('#setupStepLabel').textContent='ÉTAPE '+(step+1)+' SUR 3';
  $('#setupProgressBar').style.width=((step+1)/3*100)+'%';
  $('#setupBackBtn').hidden=step===0;
