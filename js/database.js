@@ -1,7 +1,7 @@
 /* FORGE local data layer — IndexedDB with safe fallback */
 (function(){
   const DB_NAME='forge-local-db', STORE='state', KEY='main';
-  const defaults={profile:{name:'',age:'',height:'',startWeight:'',goalWeight:'',goal:'Perte de poids puis prise de muscle'},phase:'cut',weights:[],measurements:[],workouts:[],activities:[],meals:[],water:[],sleep:[],photos:[],chat:[]};
+  const defaults={profile:{name:'',age:'',height:'',startWeight:'',currentWeight:'',goalWeight:'',sex:'',activityLevel:'1.375',goal:'Perte de poids puis prise de muscle'},phase:'cut',weights:[],measurements:[],workouts:[],activities:[],meals:[],water:[],sleep:[],photos:[],chat:[]};
   let dbPromise;
   function clone(v){return JSON.parse(JSON.stringify(v));}
   function open(){
