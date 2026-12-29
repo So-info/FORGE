@@ -1,6 +1,6 @@
-# FORGE
+# NounoursFitTrack - NFT
 
-Application personnelle de suivi fitness et de transformation physique, optimisée mobile et compatible GitHub Pages.
+Application personnelle NounoursFitTrack (NFT) de suivi fitness et de transformation physique, optimisée pour iPhone Safari et compatible GitHub Pages.
 
 ## Fonctionnalités incluses
 - Dashboard et suivi du poids
@@ -10,7 +10,7 @@ Application personnelle de suivi fitness et de transformation physique, optimis�
 - Journal nutritionnel
 - Hydratation et sommeil
 - Photos de progression stockées localement
-- Analyses FORGE Coach locales
+- Analyses NFT Coach locales
 - Export/import JSON et export CSV
 - PWA et service worker
 
@@ -39,7 +39,7 @@ Le graphique utilise Chart.js chargé depuis un CDN ; il nécessite une connexio
 ## Limites iPhone
 - Safari peut suspendre le GPS lorsque l'application passe en arrière-plan ou que l'écran est verrouillé.
 - Une page web ne peut pas lire directement les données Apple Health / HealthKit.
-- Le mode FORGE Coach actuel effectue des analyses locales simples ; un assistant IA génératif nécessite un backend sécurisé.
+- Le mode NFT Coach actuel effectue des analyses locales simples ; un assistant IA génératif nécessite un backend sécurisé.
 - Le service worker doit être servi en HTTPS pour fonctionner.
 
 ## Sécurité
