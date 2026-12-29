@@ -1,4 +1,4 @@
-const CACHE='nft-v23';
+const CACHE='nft-v24';
 const ASSETS=['./','./index.html','./css/main.css','./js/database.js','./js/app.js','./manifest.json','./assets/icons/icon.svg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
