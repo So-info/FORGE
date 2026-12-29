@@ -162,7 +162,7 @@ function applyModules(){
  if(!$('.view.active')||$('.view.active').hidden)showView('home');
 }
 function setupStep(step){
- $('.setup-step').forEach(el=>el.hidden=Number(el.dataset.setupStep)!==step);
+ $$('.setup-step').forEach(el=>el.hidden=Number(el.dataset.setupStep)!==step);
  $('#setupStepLabel').textContent='ÉTAPE '+(step+1)+' SUR 3';
  $('#setupProgressBar').style.width=((step+1)/3*100)+'%';
  $('#setupBackBtn').hidden=step===0;
