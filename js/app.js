@@ -62,7 +62,7 @@ function renderPhotos(){$('#photoGrid').innerHTML=state.photos.length?state.phot
 function renderNutrition(){
  const meals=todayData(state.meals),sum=k=>meals.reduce((s,x)=>s+num(x[k]),0);$('#caloriesToday').textContent=Math.round(sum('calories')).toLocaleString('fr-FR');$('#proteinToday').textContent=Math.round(sum('protein'))+'g';
  $('#macroGrid').innerHTML=[['PROTÉINES',sum('protein'),'g'],['GLUCIDES',sum('carbs'),'g'],['LIPIDES',sum('fat'),'g']].map(x=>`<div class="macro-card"><span>${x[0]}</span><b>${Math.round(x[1])} ${x[2]}</b></div>`).join('');
- $('#mealList').innerHTML=meals.length?meals.map(x=>`<div class="list-item"><div class="list-icon">◒</div><div class="list-main"><b>${esc(x.name)}</b><small>${esc(x.kind)} · ${num(x.protein)} g protéines</small></div><div class="list-value">${num(x.calories)}<small>kcal</small></div></div>`).join(''):"<div class=\"empty-card\">Aucun repas saisi aujourd'hui.</div>";
+ $('#mealList').innerHTML=meals.length?meals.map(x=>`<div class="list-item"><div class="list-icon">◒</div><div class="list-main"><b>${esc(x.name)}</b><small>${esc(x.kind)}${x.quantity?` · ${num(x.quantity)} g`:''} · ${num(x.protein)} g protéines · ${num(x.carbs)} g glucides</small></div><div class="list-value">${num(x.calories)}<small>kcal</small></div></div>`).join(''):"<div class=\"empty-card\">Aucun repas saisi aujourd'hui.</div>";
  const water=todayData(state.water).reduce((s,x)=>s+num(x.amount),0);$('#waterToday').textContent=water.toLocaleString('fr-FR');$('#waterProgress').style.width=Math.min(100,water/2000*100)+'%';const sl=state.sleep.slice().sort((a,b)=>b.date.localeCompare(a.date))[0];$('#sleepLast').textContent=sl?num(sl.hours).toFixed(1):'—';
 }
 function renderProfile(){const f=$('#profileForm');Object.entries(state.profile).forEach(([k,v])=>{if(f.elements[k])f.elements[k].value=v;});}
@@ -100,7 +100,7 @@ function bind(){
  $$('[data-go]').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.go)));
  $('#quickAddBtn').onclick=()=>openModal('weight');$('#closeModal').onclick=closeModal;$('#cancelModal').onclick=closeModal;
  $('#modalBackdrop').addEventListener('click',e=>{if(e.target.id==='modalBackdrop')closeModal();});
- $('#entryForm').onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target).entries());for(const k in o){if(k!=='date'&&k!=='kind'&&k!=='name'&&k!=='details'&&k!=='note')o[k]=o[k]===''?0:Number(o[k]);}addEntry(currentEntry,o);closeModal();};
+ $('#entryForm').onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(e.target).entries());for(const k in o){if(k!=='date'&&k!=='kind'&&k!=='foodPreset'&&k!=='name'&&k!=='details'&&k!=='note')o[k]=o[k]===''?0:Number(o[k]);}addEntry(currentEntry,o);closeModal();};
  $('#phaseToggle').onclick=()=>{state.phase=state.phase==='cut'?'build':'cut';persist();toast('Phase mise à jour');};
  $('#profileForm').onsubmit=e=>{e.preventDefault();state.profile=Object.fromEntries(new FormData(e.target).entries());persist();toast('Profil enregistré ✓');};
  $('#weightRange').onchange=drawProgress;
