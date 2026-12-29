@@ -75,3 +75,13 @@ main{padding-bottom:calc(112px + env(safe-area-inset-bottom))}
 #mealList .list-main b{font-size:13px}
 #mealList .list-main small{line-height:1.5}
 @media(max-width:390px){.bottom-nav{left:8px;right:8px;gap:1px;padding-left:4px;padding-right:4px;border-radius:22px}.nav-item{border-radius:14px}.nav-item small{font-size:8px;letter-spacing:-.25px}.nav-item span{font-size:19px}.nutrition-summary{padding:18px 14px;gap:9px}.macro-ring{flex-basis:80px;width:80px;height:80px;border-width:6px}.macro-ring span{font-size:17px}}
+
+/* Progression: quick body-measurement entry */
+.progress-measure-heading{align-items:center;gap:10px}
+.progress-measure-actions{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.progress-measure-actions .small{padding:10px 11px;font-size:10px}
+.measurement-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.measurement-form-grid label{min-width:0}
+.measurement-form-grid input{width:100%;min-width:0}
+#measurementList .list-item{background:linear-gradient(145deg,#1d162b,#171122);border:1px solid #352b49;border-radius:15px}
+@media(max-width:390px){.progress-measure-heading{align-items:flex-start;flex-direction:column}.progress-measure-actions{width:100%}.progress-measure-actions button{flex:1}.measurement-form-grid{grid-template-columns:minmax(0,1fr)}}
