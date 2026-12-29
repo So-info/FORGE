@@ -3,9 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#090b0a">
-  <meta name="description" content="FORGE — suivi personnel de transformation physique et fitness.">
-  <title>FORGE — Build yourself</title>
+  <meta name="theme-color" content="#100b1d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NFT">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="description" content="NounoursFitTrack - NFT : ton suivi personnel de fitness et de transformation physique.">
+  <title>NounoursFitTrack - NFT</title>
   <link rel="manifest" href="manifest.json">
   <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/main.css">
@@ -14,7 +18,7 @@
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="FORGE accueil"><span class="brand-mark">F</span><span>FORGE</span></a>
+      <a class="brand" href="#" aria-label="NounoursFitTrack NFT, accueil"><span class="brand-mark">NFT</span><span>NounoursFitTrack</span></a>
       <div class="top-actions">
         <span class="local-pill"><i></i> LOCAL</span>
         <button class="icon-btn" id="quickAddBtn" aria-label="Ajouter une donnée">＋</button>
@@ -29,7 +33,7 @@
             <h1>Construis<br><em>ta progression.</em></h1>
             <p class="muted">Chaque effort compte. Aujourd'hui aussi.</p>
           </div>
-          <div class="hero-orbit"><span>F</span><b>01</b></div>
+          <div class="hero-orbit"><span>NFT</span><b>01</b></div>
         </div>
         <div class="phase-strip">
           <div><span class="eyebrow">PHASE ACTUELLE</span><strong id="phaseLabel">Perte de poids</strong></div>
@@ -56,14 +60,14 @@
           <button class="quick-card" data-action="walk"><span>⌁</span><b>Marche / vélo</b><small>Enregistrer une sortie</small></button>
           <button class="quick-card" data-action="water"><span>◒</span><b>Hydratation</b><small>Ajouter de l'eau</small></button>
         </div>
-        <div class="ai-teaser"><div class="ai-symbol">✦</div><div><span class="eyebrow">TON COACH PERSONNEL</span><h3>FORGE AI</h3><p>Comprends tes progrès et prépare la suite.</p></div><button class="round-arrow" data-go="coach">↗</button></div>
+        <div class="ai-teaser"><div class="ai-symbol">✦</div><div><span class="eyebrow">TON COACH PERSONNEL</span><h3>NFT Coach</h3><p>Comprends tes progrès et prépare la suite.</p></div><button class="round-arrow" data-go="coach">↗</button></div>
       </section>
 
       <section class="view" id="view-activities">
         <div class="page-intro"><span class="eyebrow">BOUGE À TON RYTHME</span><h1>Activités<span class="accent">.</span></h1><p class="muted">Marche, vélo et mouvement au quotidien.</p></div>
         <div class="two-stats"><article class="metric-card"><span class="eyebrow">DISTANCE TOTALE</span><div class="metric-value"><strong id="totalDistance">0</strong><small>km</small></div></article><article class="metric-card"><span class="eyebrow">TEMPS ACTIF</span><div class="metric-value"><strong id="totalActivityTime">0</strong><small>min</small></div></article></div>
         <article class="panel activity-launch"><div><span class="eyebrow">NOUVELLE ACTIVITÉ</span><h2>Prêt à sortir ?</h2><p class="muted">Enregistre ton parcours ou saisis une activité.</p></div><button class="primary-btn" id="startGpsBtn">Démarrer GPS ↗</button></article>
-        <div class="gps-panel panel" id="gpsPanel" hidden><div class="gps-status"><span class="pulse"></span><b id="gpsStatus">GPS en attente</b><span id="gpsClock">00:00</span></div><div class="gps-stats"><div><strong id="gpsDistance">0.00</strong><small>KM</small></div><div><strong id="gpsSpeed">0.0</strong><small>KM/H</small></div></div><div id="mapPlaceholder" class="map-placeholder">Le parcours GPS apparaîtra ici pendant l'activité.</div><div class="button-row"><button class="secondary-btn" id="pauseGpsBtn">Pause</button><button class="primary-btn" id="finishGpsBtn">Terminer</button></div><p class="tiny muted">Garde FORGE ouvert au premier plan : Safari iOS peut suspendre la géolocalisation en arrière-plan.</p></div>
+        <div class="gps-panel panel" id="gpsPanel" hidden><div class="gps-status"><span class="pulse"></span><b id="gpsStatus">GPS en attente</b><span id="gpsClock">00:00</span></div><div class="gps-stats"><div><strong id="gpsDistance">0.00</strong><small>KM</small></div><div><strong id="gpsSpeed">0.0</strong><small>KM/H</small></div></div><div id="mapPlaceholder" class="map-placeholder">Le parcours GPS apparaîtra ici pendant l'activité.</div><div class="button-row"><button class="secondary-btn" id="pauseGpsBtn">Pause</button><button class="primary-btn" id="finishGpsBtn">Terminer</button></div><p class="tiny muted">Garde NFT ouvert au premier plan : Safari iOS peut suspendre la géolocalisation en arrière-plan.</p></div>
         <div class="section-heading"><div><span class="eyebrow">JOURNAL</span><h2>Historique des activités</h2></div><button class="text-btn" data-action="walk">＋ Ajouter</button></div>
         <div id="activityList" class="item-list"></div>
       </section>
@@ -103,13 +107,13 @@
       </section>
 
       <section class="view" id="view-coach">
-        <div class="page-intro"><span class="eyebrow">PERSONAL FITNESS INTELLIGENCE</span><h1>FORGE <span class="accent">AI.</span></h1><p class="muted">Ton évolution, tes données, ton coach.</p></div>
-        <div class="coach-hero"><div class="ai-symbol large">✦</div><div><span class="eyebrow">COACH LOCAL</span><h2>Bonjour, champion.</h2><p>Je peux analyser les données enregistrées dans FORGE, même hors connexion.</p></div></div>
+        <div class="page-intro"><span class="eyebrow">PERSONAL FITNESS INTELLIGENCE</span><h1>NFT <span class="accent">AI.</span></h1><p class="muted">Ton évolution, tes données, ton coach.</p></div>
+        <div class="coach-hero"><div class="ai-symbol large">✦</div><div><span class="eyebrow">COACH LOCAL</span><h2>Bonjour, champion.</h2><p>Je peux analyser les données enregistrées dans NFT, même hors connexion.</p></div></div>
         <div class="section-heading"><div><span class="eyebrow">ANALYSE</span><h2>Ton point de situation</h2></div><button class="text-btn" id="refreshCoach">Actualiser ↻</button></div>
         <div id="coachInsights" class="insight-list"></div>
-        <div class="section-heading"><div><span class="eyebrow">DISCUSSION</span><h2>Demande à FORGE AI</h2></div></div>
-        <div class="chat-box"><div class="chat-messages" id="chatMessages"><div class="chat-bubble assistant">Je suis ton coach FORGE. Demande-moi un bilan, une analyse de tes entraînements ou des idées pour ta prochaine séance. Mes réponses locales reposent uniquement sur les données que tu as saisies.</div></div><div class="suggestions"><button data-question="Fais-moi le bilan de ma progression.">Bilan de progression</button><button data-question="Que travailler cette semaine ?">Focus de la semaine</button><button data-question="Analyse mes entraînements.">Mes entraînements</button></div><form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Pose une question à ton coach…" autocomplete="off"><button type="submit" aria-label="Envoyer">↗</button></form></div>
-        <p class="tiny muted coach-disclaimer">FORGE Coach effectue des analyses locales simples. Il ne remplace pas un professionnel de santé. Le mode conversationnel IA externe pourra être connecté ultérieurement via un backend sécurisé.</p>
+        <div class="section-heading"><div><span class="eyebrow">DISCUSSION</span><h2>Demande à NFT Coach</h2></div></div>
+        <div class="chat-box"><div class="chat-messages" id="chatMessages"><div class="chat-bubble assistant">Je suis ton coach NFT. Demande-moi un bilan, une analyse de tes entraînements ou des idées pour ta prochaine séance. Mes réponses locales reposent uniquement sur les données que tu as saisies.</div></div><div class="suggestions"><button data-question="Fais-moi le bilan de ma progression.">Bilan de progression</button><button data-question="Que travailler cette semaine ?">Focus de la semaine</button><button data-question="Analyse mes entraînements.">Mes entraînements</button></div><form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Pose une question à ton coach…" autocomplete="off"><button type="submit" aria-label="Envoyer">↗</button></form></div>
+        <p class="tiny muted coach-disclaimer">NFT Coach effectue des analyses locales simples. Il ne remplace pas un professionnel de santé. Le mode conversationnel IA externe pourra être connecté ultérieurement via un backend sécurisé.</p>
       </section>
 
       <section class="view" id="view-profile">
@@ -124,8 +128,8 @@
         </form>
         <div class="section-heading"><div><span class="eyebrow">DONNÉES PERSONNELLES</span><h2>Sauvegarde & confidentialité</h2></div></div>
         <article class="panel settings-panel"><div><b>Stockage local</b><p class="muted tiny">Tes données restent dans ce navigateur.</p></div><span class="status-tag">ACTIF</span><div class="settings-actions"><button class="secondary-btn" id="exportBtn">Exporter JSON</button><button class="secondary-btn" id="importBtn">Importer JSON</button><input id="importInput" type="file" accept=".json,application/json" hidden></div><div class="settings-actions"><button class="secondary-btn" id="exportCsvBtn">Exporter mesures CSV</button><button class="danger-btn" id="resetBtn">Effacer les données</button></div></article>
-        <p class="tiny muted">Pense à exporter régulièrement une sauvegarde. La suppression des données du navigateur peut effacer tes informations FORGE.</p>
-        <div class="app-version">FORGE · BUILD YOURSELF. TRACK YOUR PROGRESS. <span>VERSION 1.0</span></div>
+        <p class="tiny muted">Pense à exporter régulièrement une sauvegarde. La suppression des données du navigateur peut effacer tes informations NFT.</p>
+        <div class="app-version">NFT · BUILD YOURSELF. TRACK YOUR PROGRESS. <span>VERSION 1.0</span></div>
       </section>
     </main>
 
@@ -140,7 +144,7 @@
 
   <div class="modal-backdrop" id="modalBackdrop" hidden>
     <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-head"><div><span class="eyebrow">FORGE · NOUVELLE ENTRÉE</span><h2 id="modalTitle">Ajouter</h2></div><button class="icon-btn" id="closeModal" aria-label="Fermer">×</button></div>
+      <div class="modal-head"><div><span class="eyebrow">NFT · NOUVELLE ENTRÉE</span><h2 id="modalTitle">Ajouter</h2></div><button class="icon-btn" id="closeModal" aria-label="Fermer">×</button></div>
       <form id="entryForm"><div id="modalFields" class="modal-fields"></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Annuler</button><button class="primary-btn" type="submit">Enregistrer</button></div></form>
     </section>
   </div>
