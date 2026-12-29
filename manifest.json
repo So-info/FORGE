@@ -1,12 +1,16 @@
 {
-  "name": "FORGE — Fitness & Transformation",
-  "short_name": "FORGE",
-  "description": "Ton espace personnel de transformation physique.",
+  "name": "NounoursFitTrack - NFT",
+  "short_name": "NFT",
+  "description": "Ton espace personnel de suivi fitness et de transformation physique.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#090b0a",
-  "theme_color": "#090b0a",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "background_color": "#100b1d",
+  "theme_color": "#100b1d",
   "orientation": "portrait",
   "icons": [
     {
