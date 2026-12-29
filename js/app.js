@@ -149,14 +149,14 @@ function bind(){
   if(setupCurrentStep===1){setupStep(2);return;}
   if(setupCurrentStep===2){finishSetup();}
  };
- $('[name="setupModule"]').forEach(el=>{
+ $$('[name="setupModule"]').forEach(el=>{
   const sync=()=>el.closest('label')?.classList.toggle('is-selected',el.checked);
   el.addEventListener('change',sync);
   sync();
  });
  $('#setupSkipBtn').onclick=()=>{state.setup.completed=true;persist();$('#setupWizard').hidden=true;applyModules();toast('Tu pourras personnaliser NFT depuis Profil');};
  $('#phaseToggle').onclick=()=>{state.phase=state.phase==='cut'?'build':'cut';persist();toast('Phase mise à jour');};
- $('#profileForm').onsubmit=e=>{e.preventDefault();state.profile=Object.fromEntries(new FormData(e.target).entries());persist();toast('Profil enregistré ✓');};
+ $('#profileForm').onsubmit=async e=>{e.preventDefault();const values=Object.fromEntries(new FormData(e.currentTarget).entries());state.profile=Object.assign({},state.profile,values);try{await persist();toast('Profil enregistré ✓');}catch(err){console.error('NFT profile save failed',err);toast('Erreur de sauvegarde. Réessaie et exporte tes données.');}};
  $('#weightRange').onchange=drawProgress;
  $('#addPhotoBtn').onclick=()=>$('#photoInput').click();
  $('#photoInput').onchange=async e=>{const file=e.target.files[0];if(!file)return;if(file.size>8*1024*1024){toast('Photo trop volumineuse (max. 8 Mo)');return;}const reader=new FileReader();reader.onload=()=>{state.photos.push({date:today(),data:reader.result});persist();toast('Photo ajoutée');};reader.readAsDataURL(file);e.target.value='';};
@@ -183,7 +183,7 @@ function applyModules(){
 function setupStep(step){
  step=Math.max(0,Math.min(2,Number(step)||0));
  setupCurrentStep=step;
- $('.setup-step').forEach(el=>el.hidden=Number(el.dataset.setupStep)!==step);
+ $$('.setup-step').forEach(el=>el.hidden=Number(el.dataset.setupStep)!==step);
  $('#setupStepLabel').textContent='ÉTAPE '+(step+1)+' SUR 3';
  $('#setupProgressBar').style.width=((step+1)/3*100)+'%';
  $('#setupBackBtn').hidden=step===0;
@@ -199,11 +199,11 @@ function openSetup(){
  $('#setupName').value=state.profile.name||'';
  $('#setupGoal').value=state.profile.goal||'Perte de poids';
  $('#setupLevel').value=state.setup.level||'Débutant';
- $('[name="setupModule"]').forEach(el=>{el.checked=state.setup.modules[el.value]!==false;el.closest('label')?.classList.toggle('is-selected',el.checked);});
+ $$('[name="setupModule"]').forEach(el=>{el.checked=state.setup.modules[el.value]!==false;el.closest('label')?.classList.toggle('is-selected',el.checked);});
  $('#setupWizard').hidden=false;setupStep(0);
 }
 function finishSetup(){
- const selected={};$('[name="setupModule"]').forEach(el=>selected[el.value]=el.checked);
+ const selected={};$$('[name="setupModule"]').forEach(el=>selected[el.value]=el.checked);
  state.profile.name=$('#setupName').value.trim();
  state.profile.goal=$('#setupGoal').value;
  state.setup={completed:true,level:$('#setupLevel').value,modules:selected};
