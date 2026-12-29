@@ -759,3 +759,70 @@ main,.app-shell{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
  .nav-indicator,.nav-item,.nav-item .nav-icon{transition:none!important}
  .bottom-nav::before{animation:none!important}
 }
+
+
+/* NFT emergency layout correction v25: six equally visible navigation actions */
+.bottom-nav{
+  display:flex!important;
+  align-items:stretch!important;
+  justify-content:space-between!important;
+  gap:2px!important;
+  overflow:hidden!important;
+  width:calc(100% - 24px)!important;
+  max-width:650px!important;
+  height:78px!important;
+  min-height:78px!important;
+  padding:7px!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  border-radius:24px!important;
+}
+.bottom-nav>.nav-item{
+  display:flex!important;
+  flex:1 1 0!important;
+  width:0!important;
+  min-width:0!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:4px 0!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:visible!important;
+}
+.bottom-nav>.nav-item[hidden]{display:none!important}
+.bottom-nav>.nav-item[data-view="profile"]{display:flex!important}
+.bottom-nav>.nav-item[data-view="profile"][hidden]{display:none!important}
+.bottom-nav>.nav-indicator{
+  position:absolute!important;
+  top:7px!important;
+  bottom:7px!important;
+  left:7px!important;
+  width:calc((100% - 14px)/6)!important;
+  transform:translateX(calc(var(--nav-index,0)*100%))!important;
+  pointer-events:none!important;
+}
+.bottom-nav>.nav-item .nav-icon{color:inherit!important}
+.bottom-nav>.nav-item.active .nav-icon{color:#f2eaff!important}
+.bottom-nav>.nav-item small{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  max-width:100%!important;
+  font-size:clamp(8px,2.1vw,10px)!important;
+  line-height:1.15!important;
+  letter-spacing:0!important;
+  white-space:nowrap!important;
+  color:inherit!important;
+}
+.bottom-nav>.nav-item.active small{color:#fff!important}
+.bottom-nav>.nav-item .nav-icon svg{
+  stroke:currentColor!important;
+  fill:none!important;
+}
+@media(max-width:390px){
+ .bottom-nav{width:calc(100% - 16px)!important;height:74px!important;min-height:74px!important;padding:6px!important}
+ .bottom-nav>.nav-item{gap:4px!important}
+ .bottom-nav>.nav-item small{font-size:8px!important;letter-spacing:-.25px!important}
+ .bottom-nav>.nav-indicator{top:6px!important;bottom:6px!important;left:6px!important;width:calc((100% - 12px)/6)!important}
+}
