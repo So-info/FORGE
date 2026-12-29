@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090b0a">
+  <meta name="description" content="FORGE — suivi personnel de transformation physique et fitness.">
+  <title>FORGE — Build yourself</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/main.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="FORGE accueil"><span class="brand-mark">F</span><span>FORGE</span></a>
+      <div class="top-actions">
+        <span class="local-pill"><i></i> LOCAL</span>
+        <button class="icon-btn" id="quickAddBtn" aria-label="Ajouter une donnée">＋</button>
+      </div>
+    </header>
+
+    <main id="appMain">
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div>
+            <p class="eyebrow" id="todayLabel">TON ESPACE PERSONNEL</p>
+            <h1>Construis<br><em>ta progression.</em></h1>
+            <p class="muted">Chaque effort compte. Aujourd'hui aussi.</p>
+          </div>
+          <div class="hero-orbit"><span>F</span><b>01</b></div>
+        </div>
+        <div class="phase-strip">
+          <div><span class="eyebrow">PHASE ACTUELLE</span><strong id="phaseLabel">Perte de poids</strong></div>
+          <button class="text-btn" id="phaseToggle">Changer <span>↗</span></button>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">APERÇU</span><h2>Ton tableau de bord</h2></div><span class="date-chip" id="dateChip"></span></div>
+        <div class="metric-grid">
+          <article class="metric-card feature-card"><div class="card-top"><span>POIDS ACTUEL</span><span class="metric-icon">↘</span></div><div class="metric-value"><strong id="homeWeight">—</strong><small>kg</small></div><div class="metric-foot" id="weightDelta">Ajoute ta première mesure</div></article>
+          <article class="metric-card"><div class="card-top"><span>OBJECTIF</span><span class="metric-icon">◎</span></div><div class="metric-value"><strong id="homeGoal">—</strong><small>kg</small></div><div class="metric-foot">Poids cible</div></article>
+          <article class="metric-card"><div class="card-top"><span>PAS DU JOUR</span><span class="metric-icon">⌁</span></div><div class="metric-value"><strong id="homeSteps">0</strong></div><div class="progress-track"><span id="stepsProgress"></span></div><div class="metric-foot" id="stepsFoot">Objectif 8 000 pas</div></article>
+          <article class="metric-card"><div class="card-top"><span>SÉANCES / 7 J</span><span class="metric-icon">✳</span></div><div class="metric-value"><strong id="homeWorkouts">0</strong></div><div class="metric-foot">Séances enregistrées</div></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">RÉGULARITÉ</span><h2>Cette semaine</h2></div><button class="text-btn" data-go="activities">Tout voir ↗</button></div>
+        <article class="panel">
+          <div class="week-row" id="weekDots"></div>
+          <div class="panel-note"><span class="green-dot"></span><span id="weekSummary">Commence par enregistrer une activité.</span></div>
+        </article>
+        <div class="section-heading"><div><span class="eyebrow">ÉVOLUTION</span><h2>Ton poids</h2></div><button class="text-btn" data-go="progress">Détails ↗</button></div>
+        <article class="panel chart-panel"><div class="chart-head"><span>Historique corporel</span><span class="chart-range">30 DERNIERS JOURS</span></div><canvas id="homeWeightChart" height="150"></canvas><p class="empty-hint" id="homeChartEmpty">Tes mesures apparaîtront ici.</p></article>
+        <div class="section-heading"><div><span class="eyebrow">ACTION RAPIDE</span><h2>On s'y met ?</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-action="weight"><span>＋</span><b>Poids</b><small>Nouvelle mesure</small></button>
+          <button class="quick-card" data-action="workout"><span>↗</span><b>Entraînement</b><small>Noter une séance</small></button>
+          <button class="quick-card" data-action="walk"><span>⌁</span><b>Marche / vélo</b><small>Enregistrer une sortie</small></button>
+          <button class="quick-card" data-action="water"><span>◒</span><b>Hydratation</b><small>Ajouter de l'eau</small></button>
+        </div>
+        <div class="ai-teaser"><div class="ai-symbol">✦</div><div><span class="eyebrow">TON COACH PERSONNEL</span><h3>FORGE AI</h3><p>Comprends tes progrès et prépare la suite.</p></div><button class="round-arrow" data-go="coach">↗</button></div>
+      </section>
+
+      <section class="view" id="view-activities">
+        <div class="page-intro"><span class="eyebrow">BOUGE À TON RYTHME</span><h1>Activités<span class="accent">.</span></h1><p class="muted">Marche, vélo et mouvement au quotidien.</p></div>
+        <div class="two-stats"><article class="metric-card"><span class="eyebrow">DISTANCE TOTALE</span><div class="metric-value"><strong id="totalDistance">0</strong><small>km</small></div></article><article class="metric-card"><span class="eyebrow">TEMPS ACTIF</span><div class="metric-value"><strong id="totalActivityTime">0</strong><small>min</small></div></article></div>
+        <article class="panel activity-launch"><div><span class="eyebrow">NOUVELLE ACTIVITÉ</span><h2>Prêt à sortir ?</h2><p class="muted">Enregistre ton parcours ou saisis une activité.</p></div><button class="primary-btn" id="startGpsBtn">Démarrer GPS ↗</button></article>
+        <div class="gps-panel panel" id="gpsPanel" hidden><div class="gps-status"><span class="pulse"></span><b id="gpsStatus">GPS en attente</b><span id="gpsClock">00:00</span></div><div class="gps-stats"><div><strong id="gpsDistance">0.00</strong><small>KM</small></div><div><strong id="gpsSpeed">0.0</strong><small>KM/H</small></div></div><div id="mapPlaceholder" class="map-placeholder">Le parcours GPS apparaîtra ici pendant l'activité.</div><div class="button-row"><button class="secondary-btn" id="pauseGpsBtn">Pause</button><button class="primary-btn" id="finishGpsBtn">Terminer</button></div><p class="tiny muted">Garde FORGE ouvert au premier plan : Safari iOS peut suspendre la géolocalisation en arrière-plan.</p></div>
+        <div class="section-heading"><div><span class="eyebrow">JOURNAL</span><h2>Historique des activités</h2></div><button class="text-btn" data-action="walk">＋ Ajouter</button></div>
+        <div id="activityList" class="item-list"></div>
+      </section>
+
+      <section class="view" id="view-training">
+        <div class="page-intro"><span class="eyebrow">FORCE & RÉGULARITÉ</span><h1>Entraînement<span class="accent">.</span></h1><p class="muted">Construis tes séances, suis tes performances.</p></div>
+        <div class="training-banner"><div><span class="eyebrow">FOCUS RECOMMANDÉ</span><h2>Haut du corps</h2><p>Pectoraux · Dos · Épaules · Bras</p></div><span class="banner-mark">F</span></div>
+        <div class="section-heading"><div><span class="eyebrow">JOURNAL</span><h2>Mes séances</h2></div><button class="primary-btn small" data-action="workout">＋ Séance</button></div>
+        <div id="workoutList" class="item-list"></div>
+        <div class="section-heading"><div><span class="eyebrow">PERFORMANCES</span><h2>Records personnels</h2></div></div>
+        <div id="recordsPanel" class="metric-grid compact-grid"></div>
+      </section>
+
+      <section class="view" id="view-progress">
+        <div class="page-intro"><span class="eyebrow">LES CHIFFRES RACONTENT TON HISTOIRE</span><h1>Progression<span class="accent">.</span></h1><p class="muted">Observe les tendances, pas seulement un chiffre.</p></div>
+        <div class="section-heading"><div><span class="eyebrow">CORPS</span><h2>Mesures corporelles</h2></div><button class="primary-btn small" data-action="weight">＋ Mesurer</button></div>
+        <div class="metric-grid" id="bodyMetrics"></div>
+        <article class="panel chart-panel"><div class="chart-head"><span>Évolution du poids</span><select id="weightRange" aria-label="Période du graphique"><option value="30">30 jours</option><option value="90">90 jours</option><option value="180">6 mois</option><option value="365">1 an</option><option value="all">Tout</option></select></div><canvas id="progressWeightChart" height="180"></canvas><p class="empty-hint" id="progressChartEmpty">Ajoute plusieurs mesures pour voir ton évolution.</p></article>
+        <div class="section-heading"><div><span class="eyebrow">MENSURATIONS</span><h2>Tour de corps</h2></div><button class="text-btn" data-action="measure">＋ Ajouter</button></div>
+        <div id="measurementList" class="item-list"></div>
+        <div class="section-heading"><div><span class="eyebrow">TRANSFORMATION</span><h2>Photos de progression</h2></div><button class="text-btn" id="addPhotoBtn">＋ Photo</button></div>
+        <input type="file" id="photoInput" accept="image/*" hidden>
+        <div class="photo-grid" id="photoGrid"><div class="photo-empty">Ajoute une photo pour commencer ta timeline.</div></div>
+      </section>
+
+      <section class="view" id="view-nutrition">
+        <div class="page-intro"><span class="eyebrow">NOURRIS TA PROGRESSION</span><h1>Nutrition<span class="accent">.</span></h1><p class="muted">Un suivi simple de tes apports quotidiens.</p></div>
+        <div class="nutrition-summary panel"><div><span class="eyebrow">CALORIES SAISIES AUJOURD'HUI</span><div class="metric-value"><strong id="caloriesToday">0</strong><small>kcal</small></div></div><div class="macro-ring"><span id="proteinToday">0g</span><small>PROTÉINES</small></div></div>
+        <div class="macro-grid" id="macroGrid"></div>
+        <div class="section-heading"><div><span class="eyebrow">JOURNAL ALIMENTAIRE</span><h2>Mes repas</h2></div><button class="primary-btn small" data-action="meal">＋ Ajouter</button></div>
+        <div id="mealList" class="item-list"></div>
+        <div class="section-heading"><div><span class="eyebrow">BIEN-ÊTRE</span><h2>Hydratation & sommeil</h2></div></div>
+        <div class="wellness-grid">
+          <article class="panel wellness-card"><span class="eyebrow">EAU AUJOURD'HUI</span><div class="metric-value"><strong id="waterToday">0</strong><small>ml</small></div><div class="progress-track"><span id="waterProgress"></span></div><div class="button-row"><button class="secondary-btn" data-action="water">+ 250 ml</button><button class="secondary-btn" data-action="sleep">Sommeil</button></div></article>
+          <article class="panel wellness-card"><span class="eyebrow">DERNIÈRE NUIT</span><div class="metric-value"><strong id="sleepLast">—</strong><small>h</small></div><p class="tiny muted">Durée renseignée</p><button class="secondary-btn" data-action="sleep">Noter mon sommeil</button></article>
+        </div>
+      </section>
+
+      <section class="view" id="view-coach">
+        <div class="page-intro"><span class="eyebrow">PERSONAL FITNESS INTELLIGENCE</span><h1>FORGE <span class="accent">AI.</span></h1><p class="muted">Ton évolution, tes données, ton coach.</p></div>
+        <div class="coach-hero"><div class="ai-symbol large">✦</div><div><span class="eyebrow">COACH LOCAL</span><h2>Bonjour, champion.</h2><p>Je peux analyser les données enregistrées dans FORGE, même hors connexion.</p></div></div>
+        <div class="section-heading"><div><span class="eyebrow">ANALYSE</span><h2>Ton point de situation</h2></div><button class="text-btn" id="refreshCoach">Actualiser ↻</button></div>
+        <div id="coachInsights" class="insight-list"></div>
+        <div class="section-heading"><div><span class="eyebrow">DISCUSSION</span><h2>Demande à FORGE AI</h2></div></div>
+        <div class="chat-box"><div class="chat-messages" id="chatMessages"><div class="chat-bubble assistant">Je suis ton coach FORGE. Demande-moi un bilan, une analyse de tes entraînements ou des idées pour ta prochaine séance. Mes réponses locales reposent uniquement sur les données que tu as saisies.</div></div><div class="suggestions"><button data-question="Fais-moi le bilan de ma progression.">Bilan de progression</button><button data-question="Que travailler cette semaine ?">Focus de la semaine</button><button data-question="Analyse mes entraînements.">Mes entraînements</button></div><form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Pose une question à ton coach…" autocomplete="off"><button type="submit" aria-label="Envoyer">↗</button></form></div>
+        <p class="tiny muted coach-disclaimer">FORGE Coach effectue des analyses locales simples. Il ne remplace pas un professionnel de santé. Le mode conversationnel IA externe pourra être connecté ultérieurement via un backend sécurisé.</p>
+      </section>
+
+      <section class="view" id="view-profile">
+        <div class="page-intro"><span class="eyebrow">TON ESPACE PERSONNEL</span><h1>Profil<span class="accent">.</span></h1><p class="muted">Tes informations, tes objectifs, tes données.</p></div>
+        <form id="profileForm" class="panel form-panel">
+          <span class="eyebrow">INFORMATIONS PERSONNELLES</span>
+          <label>Prénom / pseudo<input name="name" placeholder="Ton prénom"></label>
+          <div class="form-grid"><label>Âge<input name="age" type="number" min="13" max="110" placeholder="Âge"></label><label>Taille (cm)<input name="height" type="number" min="100" max="250" placeholder="175"></label></div>
+          <div class="form-grid"><label>Poids de départ (kg)<input name="startWeight" type="number" step=".1" placeholder="80"></label><label>Poids cible (kg)<input name="goalWeight" type="number" step=".1" placeholder="75"></label></div>
+          <label>Objectif principal<select name="goal"><option>Perte de poids puis prise de muscle</option><option>Développement musculaire</option><option>Remise en forme</option><option>Maintien</option></select></label>
+          <button class="primary-btn" type="submit">Enregistrer mon profil</button>
+        </form>
+        <div class="section-heading"><div><span class="eyebrow">DONNÉES PERSONNELLES</span><h2>Sauvegarde & confidentialité</h2></div></div>
+        <article class="panel settings-panel"><div><b>Stockage local</b><p class="muted tiny">Tes données restent dans ce navigateur.</p></div><span class="status-tag">ACTIF</span><div class="settings-actions"><button class="secondary-btn" id="exportBtn">Exporter JSON</button><button class="secondary-btn" id="importBtn">Importer JSON</button><input id="importInput" type="file" accept=".json,application/json" hidden></div><div class="settings-actions"><button class="secondary-btn" id="exportCsvBtn">Exporter mesures CSV</button><button class="danger-btn" id="resetBtn">Effacer les données</button></div></article>
+        <p class="tiny muted">Pense à exporter régulièrement une sauvegarde. La suppression des données du navigateur peut effacer tes informations FORGE.</p>
+        <div class="app-version">FORGE · BUILD YOURSELF. TRACK YOUR PROGRESS. <span>VERSION 1.0</span></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigation principale">
+      <button class="nav-item active" data-view="home"><span>⌂</span><small>Accueil</small></button>
+      <button class="nav-item" data-view="activities"><span>⌁</span><small>Activités</small></button>
+      <button class="nav-item nav-center" data-view="training"><span>✳</span><small>Training</small></button>
+      <button class="nav-item" data-view="progress"><span>◉</span><small>Progrès</small></button>
+      <button class="nav-item" data-view="profile"><span>☻</span><small>Profil</small></button>
+    </nav>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head"><div><span class="eyebrow">FORGE · NOUVELLE ENTRÉE</span><h2 id="modalTitle">Ajouter</h2></div><button class="icon-btn" id="closeModal" aria-label="Fermer">×</button></div>
+      <form id="entryForm"><div id="modalFields" class="modal-fields"></div><div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Annuler</button><button class="primary-btn" type="submit">Enregistrer</button></div></form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="js/database.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

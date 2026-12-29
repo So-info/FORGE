@@ -1,0 +1,19 @@
+{
+  "name": "FORGE — Fitness & Transformation",
+  "short_name": "FORGE",
+  "description": "Ton espace personnel de transformation physique.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090b0a",
+  "theme_color": "#090b0a",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
