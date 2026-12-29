@@ -1,46 +1,31 @@
-# NounoursFitTrack - NFT
+# NounoursFitTrack — NFT
 
-Application personnelle NounoursFitTrack (NFT) de suivi fitness et de transformation physique, optimisée pour iPhone Safari et compatible GitHub Pages.
+Application web progressive de suivi personnel, pensée pour Safari iPhone et GitHub Pages.
 
-## Fonctionnalités incluses
-- Dashboard et suivi du poids
-- Mensurations corporelles
-- Journal de musculation
-- Activités marche/vélo et suivi GPS lorsque la page reste active
-- Journal nutritionnel
+## Modules
+- Accueil et indicateurs de suivi
+- Activités : marche, course, vélo, durée, distance et pas
+- Entraînement : journal des séances et notes d'exercices
+- Nutrition : repas, calories et macronutriments
 - Hydratation et sommeil
-- Photos de progression stockées localement
-- Analyses NFT Coach locales
-- Export/import JSON et export CSV
-- PWA et service worker
+- Progression : poids et mensurations
+- Profil et personnalisation des modules
+- Export et import JSON
 
-## Lancer en local
-Le GPS et le service worker nécessitent un contexte sécurisé (HTTPS ou localhost). Pour tester, lance un serveur local, par exemple :
+## Développement local
+Depuis la racine du dépôt :
+\`python -m http.server 8000\`
+Puis ouvrir \`http://localhost:8000\`.
 
-```bash
-python -m http.server 8000
-```
+## Déploiement
+GitHub Pages doit servir la racine du dépôt en HTTPS. La PWA utilise \`service-worker.js\`.
 
-Puis ouvre `http://localhost:8000`.
+## Données et compatibilité
+Les données sont conservées sur l'appareil dans IndexedDB, base \`forge-local-db\`, magasin \`state\`, clé \`main\`. Le format historique est normalisé sans supprimer les champs connus. Une copie de secours est conservée dans localStorage sous \`forge-fallback\`.
 
-## Déployer sur GitHub Pages
-1. Crée un dépôt GitHub nommé `forge` (ou le nom de ton choix).
-2. Ajoute tous les fichiers et dossiers de ce projet à la racine.
-3. Dans **Settings → Pages**, sélectionne **Deploy from a branch**.
-4. Choisis la branche `main` et le dossier `/ (root)`.
-5. Enregistre et attends la publication.
-6. Ouvre l'URL GitHub Pages sur Safari iPhone, puis **Partager → Sur l'écran d'accueil**.
+Les données ne sont pas synchronisées entre appareils. Utiliser régulièrement Exporter mes données et conserver le fichier JSON hors de l'appareil.
 
-## Données et confidentialité
-Les données sont stockées dans IndexedDB sur l'appareil. Les photos sont conservées sous forme de données locales. Elles ne sont pas synchronisées entre appareils. Exporte régulièrement une sauvegarde JSON.
-
-Le graphique utilise Chart.js chargé depuis un CDN ; il nécessite une connexion lors du premier chargement si la bibliothèque n'est pas déjà en cache.
-
-## Limites iPhone
-- Safari peut suspendre le GPS lorsque l'application passe en arrière-plan ou que l'écran est verrouillé.
-- Une page web ne peut pas lire directement les données Apple Health / HealthKit.
-- Le mode NFT Coach actuel effectue des analyses locales simples ; un assistant IA génératif nécessite un backend sécurisé.
-- Le service worker doit être servi en HTTPS pour fonctionner.
-
-## Sécurité
-Ne place jamais de clé API privée dans les fichiers JavaScript ou dans un dépôt public.
+## Limites
+- Le GPS en arrière-plan n'est pas garanti par Safari iOS.
+- L'application ne lit pas directement Apple Health.
+- Les données sont locales et ne constituent pas un dossier médical.
