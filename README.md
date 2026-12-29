@@ -1,46 +1,34 @@
-# NounoursFitTrack - NFT
+# NounoursFitTrack — NFT
 
-Application personnelle NounoursFitTrack (NFT) de suivi fitness et de transformation physique, optimisée pour iPhone Safari et compatible GitHub Pages.
+Application web progressive de suivi fitness et bien-être, conçue pour Safari iPhone et l’installation sur l’écran d’accueil.
 
-## Fonctionnalités incluses
-- Dashboard et suivi du poids
-- Mensurations corporelles
-- Journal de musculation
-- Activités marche/vélo et suivi GPS lorsque la page reste active
-- Journal nutritionnel
-- Hydratation et sommeil
-- Photos de progression stockées localement
-- Analyses NFT Coach locales
-- Export/import JSON et export CSV
-- PWA et service worker
+## Fonctionnalités
 
-## Lancer en local
-Le GPS et le service worker nécessitent un contexte sécurisé (HTTPS ou localhost). Pour tester, lance un serveur local, par exemple :
+- **Accueil** : indicateurs du jour, raccourcis et bilans hebdomadaire et mensuel.
+- **Activités** : marche, course, vélo ou activité libre, avec durée, distance et pas saisis manuellement.
+- **Entraînement** : journal des séances, programmes prédéfinis, exercices détaillés (séries, répétitions, charge) et records de charge par exercice.
+- **Nutrition** : aliments prédéfinis, quantités, calories et macronutriments calculés.
+- **Hydratation et sommeil** : suivi daté.
+- **Progression** : historique du poids, mensurations et photos compressées.
+- **Profil** : objectifs et estimation calorique indicative à partir des données du profil.
+- **Données** : modification et suppression des entrées, import/export JSON.
 
-```bash
-python -m http.server 8000
-```
+## Installation et utilisation
 
-Puis ouvre `http://localhost:8000`.
+Ouvrir la version publiée en HTTPS avec Safari sur iPhone, puis utiliser **Partager → Sur l’écran d’accueil** pour l’installer comme PWA. Sur ordinateur, le dépôt peut être lancé localement avec `python -m http.server 8000`.
 
-## Déployer sur GitHub Pages
-1. Crée un dépôt GitHub nommé `forge` (ou le nom de ton choix).
-2. Ajoute tous les fichiers et dossiers de ce projet à la racine.
-3. Dans **Settings → Pages**, sélectionne **Deploy from a branch**.
-4. Choisis la branche `main` et le dossier `/ (root)`.
-5. Enregistre et attends la publication.
-6. Ouvre l'URL GitHub Pages sur Safari iPhone, puis **Partager → Sur l'écran d'accueil**.
+## Stockage et confidentialité
 
-## Données et confidentialité
-Les données sont stockées dans IndexedDB sur l'appareil. Les photos sont conservées sous forme de données locales. Elles ne sont pas synchronisées entre appareils. Exporte régulièrement une sauvegarde JSON.
+Les données sont enregistrées localement sur l’appareil (localStorage et IndexedDB). Elles ne sont pas synchronisées entre appareils et ne sont pas envoyées à un serveur applicatif. Exporter régulièrement une sauvegarde JSON et la conserver séparément. La suppression des données du navigateur ou de l’application peut entraîner leur perte.
 
-Le graphique utilise Chart.js chargé depuis un CDN ; il nécessite une connexion lors du premier chargement si la bibliothèque n'est pas déjà en cache.
+## Limites connues
 
-## Limites iPhone
-- Safari peut suspendre le GPS lorsque l'application passe en arrière-plan ou que l'écran est verrouillé.
-- Une page web ne peut pas lire directement les données Apple Health / HealthKit.
-- Le mode NFT Coach actuel effectue des analyses locales simples ; un assistant IA génératif nécessite un backend sécurisé.
-- Le service worker doit être servi en HTTPS pour fonctionner.
+- Pas de synchronisation cloud ni de compte utilisateur.
+- Pas de lecture Apple Health et pas de GPS automatique.
+- Les activités et pas sont saisis manuellement.
+- Les records affichés correspondent à la charge maximale saisie, pas à un 1RM estimé.
+- L’estimation calorique est indicative et ne constitue pas un avis médical.
 
-## Sécurité
-Ne place jamais de clé API privée dans les fichiers JavaScript ou dans un dépôt public.
+## Vérifications avant publication
+
+Les contrôles automatisés vérifient la syntaxe JavaScript et la validité du manifeste. Un test réel sur Safari iPhone (navigation, formulaires, photos, import/export, stockage après fermeture et mode hors ligne) reste nécessaire avant validation finale.
