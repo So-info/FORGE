@@ -97,6 +97,8 @@
         <div class="page-intro"><span class="eyebrow">NOURRIS TA PROGRESSION</span><h1>Nutrition<span class="accent">.</span></h1><p class="muted">Un suivi simple de tes apports quotidiens.</p></div>
         <div class="nutrition-summary panel"><div><span class="eyebrow">CALORIES SAISIES AUJOURD'HUI</span><div class="metric-value"><strong id="caloriesToday">0</strong><small>kcal</small></div></div><div class="macro-ring"><span id="proteinToday">0g</span><small>PROTÉINES</small></div></div>
         <div class="macro-grid" id="macroGrid"></div>
+        <div class="section-heading"><div><span class="eyebrow">OBJECTIFS PERSONNELS</span><h2>Mes besoins journaliers</h2></div></div>
+        <article class="panel nutrition-target-panel" id="nutritionTargets"><p class="muted tiny">Complète ton profil (âge, taille, poids, sexe et activité) pour calculer tes objectifs nutritionnels.</p><button class="secondary-btn" type="button" data-go="profile">Compléter mon profil</button></article>
         <div class="section-heading"><div><span class="eyebrow">JOURNAL ALIMENTAIRE</span><h2>Mes repas</h2></div><button class="primary-btn small" data-action="meal">＋ Ajouter</button></div>
         <div id="mealList" class="item-list"></div>
         <div class="section-heading"><div><span class="eyebrow">BIEN-ÊTRE</span><h2>Hydratation & sommeil</h2></div></div>
@@ -122,7 +124,9 @@
           <span class="eyebrow">INFORMATIONS PERSONNELLES</span>
           <label>Prénom / pseudo<input name="name" placeholder="Ton prénom"></label>
           <div class="form-grid"><label>Âge<input name="age" type="number" min="13" max="110" placeholder="Âge"></label><label>Taille (cm)<input name="height" type="number" min="100" max="250" placeholder="175"></label></div>
-          <div class="form-grid"><label>Poids de départ (kg)<input name="startWeight" type="number" step=".1" placeholder="80"></label><label>Poids cible (kg)<input name="goalWeight" type="number" step=".1" placeholder="75"></label></div>
+          <div class="form-grid"><label>Poids de départ (kg)<input name="startWeight" type="number" step=".1" placeholder="80"></label><label>Poids actuel (kg)<input name="currentWeight" type="number" step=".1" min="30" max="300" placeholder="Ex. 78"></label></div>
+          <div class="form-grid"><label>Poids cible (kg)<input name="goalWeight" type="number" step=".1" placeholder="75"></label><label>Sexe utilisé pour le calcul<select name="sex"><option value="">À renseigner</option><option value="male">Homme</option><option value="female">Femme</option></select></label></div>
+          <label>Niveau d'activité<select name="activityLevel"><option value="1.2">Sédentaire · peu de mouvement</option><option value="1.375" selected>Légèrement actif · 1 à 3 séances / semaine</option><option value="1.55">Modérément actif · 3 à 5 séances / semaine</option><option value="1.725">Très actif · 6 à 7 séances / semaine</option><option value="1.9">Activité physique très élevée</option></select></label>
           <label>Objectif principal<select name="goal"><option>Perte de poids puis prise de muscle</option><option>Développement musculaire</option><option>Remise en forme</option><option>Maintien</option></select></label>
           <button class="primary-btn" type="submit">Enregistrer mon profil</button>
         </form>
