@@ -398,3 +398,43 @@ main{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
  .bottom-nav::before,.bottom-nav::after,.nav-item.active span,.nav-item.active::after,.nav-center.active span{animation:none!important}
  .nav-item,.nav-item span,.nav-item::before{transition:none!important}
 }
+
+
+/* Fix iOS setup wizard module checkboxes: restore native checkbox rendering */
+.setup-module-list label{
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.setup-module-list input[type="checkbox"]{
+  -webkit-appearance:checkbox!important;
+  appearance:auto!important;
+  display:block!important;
+  flex:0 0 22px;
+  width:22px!important;
+  min-width:22px;
+  height:22px!important;
+  min-height:22px!important;
+  margin:0 2px 0 0;
+  padding:0;
+  accent-color:#a78bfa;
+  opacity:1!important;
+  visibility:visible!important;
+  cursor:pointer;
+  border-radius:5px;
+}
+.setup-module-list label:has(input[type="checkbox"]:checked){
+  border-color:rgba(167,139,250,.62);
+  background:linear-gradient(110deg,rgba(167,139,250,.13),rgba(167,139,250,.035));
+}
+.setup-module-list label:has(input[type="checkbox"]:checked)::after{
+  content:"Sélectionné";
+  margin-left:auto;
+  color:#cbb5ff;
+  font-size:9px;
+  font-weight:700;
+  white-space:nowrap;
+}
+@media(max-width:390px){
+  .setup-module-list label{gap:11px}
+  .setup-module-list input[type="checkbox"]{flex-basis:22px}
+}
