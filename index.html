@@ -172,12 +172,13 @@
       </div>
     </section>
     <nav class="bottom-nav" aria-label="Navigation principale">
-      <button class="nav-item active" data-view="home"><span>⌂</span><small>Accueil</small></button>
-      <button class="nav-item" data-view="activities"><span>⌁</span><small>Activités</small></button>
-      <button class="nav-item nav-center" data-view="training"><span>✦</span><small>Training</small></button>
-      <button class="nav-item" data-view="nutrition"><span>◒</span><small>Alimentation</small></button>
-      <button class="nav-item" data-view="progress"><span>◉</span><small>Progrès</small></button>
-      <button class="nav-item" data-view="profile"><span>☻</span><small>Profil</small></button>
+      <span class="nav-indicator" aria-hidden="true"></span>
+      <button class="nav-item active" data-view="home" aria-label="Accueil" aria-current="page"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v9a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 19z"/><path d="M9 20.5v-7h6v7"/></svg></span><small>Accueil</small></button>
+      <button class="nav-item" data-view="activities" aria-label="Activités"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 16.5h3l3-9 5 12 3-8h4"/><path d="M17 7.5h4v4"/></svg></span><small>Activités</small></button>
+      <button class="nav-item nav-center" data-view="training" aria-label="Entraînement"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 8v8M4 10v4m13.5-6v8M20 10v4M6.5 12h11"/></svg></span><small>Séance</small></button>
+      <button class="nav-item" data-view="nutrition" aria-label="Nutrition"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 1 0 16 0"/><path d="M4 13h16M12 5v8l5 4"/></svg></span><small>Nutrition</small></button>
+      <button class="nav-item" data-view="progress" aria-label="Progression"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 19.5V4.5M3.5 19.5h17"/><path d="m6.5 15 4-4 3 2 5-6"/><path d="M15.5 7h3v3"/></svg></span><small>Progrès</small></button>
+      <button class="nav-item" data-view="profile" aria-label="Profil"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span><small>Profil</small></button>
     </nav>
   </div>
 
